@@ -288,10 +288,11 @@
                         <option value="paren-num">(1) (2) (3) ...</option>
                         <option value="bracket-num">[1] [2] [3] ...</option>
                         <option value="num-dot">1. 2. 3. ...</option>
-                        <option value="num-dash">1 - 2 - 3 - ...</option>
-                        <option value="num-tilde">1~ 2~ 3~ ...</option>
+                        <option value="circled-num">① ② ③ ...</option>
                         <option value="alpha-paren">a) b) c) ...</option>
-                        <option value="roman-dot">I. II. III. ...</option>
+                        <option value="paren-alpha">(a) (b) (c) ...</option>
+                        <option value="hangul-paren">ㄱ) ㄴ) ㄷ) ...</option>
+                        <option value="paren-hangul">(ㄱ) (ㄴ) (ㄷ) ...</option>
                     </select>
                 </div>
 
@@ -626,16 +627,25 @@
                 return;
             }
 
-            // 알파벳 변환 헬퍼 (1->a, 2->b...)
+            // 알파벳 변환 헬퍼 (1->a, 2->b... 27->aa)
             function getAlpha(n) {
-                return String.fromCharCode(96 + n);
+                let result = "";
+                while (n > 0) {
+                    n--;
+                    result = String.fromCharCode(97 + (n % 26)) + result;
+                    n = Math.floor(n / 26);
+                }
+                return result;
             }
 
-            // 로마자 변환 헬퍼
-            function getRoman(n) {
-                const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
-                               "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
-                return roman[n] || n;
+            // 동그라미 숫자와 한글 자음은 해당 유니코드/표준 순서 범위에서 표시
+            function getCircledNumber(n) {
+                return n >= 1 && n <= 20 ? String.fromCharCode(0x2460 + n - 1) : String(n);
+            }
+
+            function getHangulConsonant(n) {
+                const consonants = ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+                return consonants[n - 1] || String(n);
             }
 
             let orderedLines = [];
@@ -649,10 +659,11 @@
                     case 'paren-num': prefix = `(${num})`; break;
                     case 'bracket-num': prefix = `[${num}]`; break;
                     case 'num-dot': prefix = `${num}.`; break;
-                    case 'num-dash': prefix = `${num} -`; break;
-                    case 'num-tilde': prefix = `${num}~`; break;
+                    case 'circled-num': prefix = getCircledNumber(num); break;
                     case 'alpha-paren': prefix = `${getAlpha(num)})`; break;
-                    case 'roman-dot': prefix = `${getRoman(num)}.`; break;
+                    case 'paren-alpha': prefix = `(${getAlpha(num)})`; break;
+                    case 'hangul-paren': prefix = `${getHangulConsonant(num)})`; break;
+                    case 'paren-hangul': prefix = `(${getHangulConsonant(num)})`; break;
                     default: prefix = `${num})`;
                 }
 
