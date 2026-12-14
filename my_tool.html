@@ -229,6 +229,10 @@
                 <i class="fa-solid fa-circle-dot w-5"></i>
                 <span>로또 번호 추출</span>
             </button>
+            <button onclick="switchTab('color-picker')" id="btn-color-picker" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-palette w-5"></i>
+                <span>색상선택기</span>
+            </button>
         </nav>
     </aside>
 
@@ -476,6 +480,26 @@
                 <button onclick="copyLottoResult()" class="mt-3 w-full px-5 py-2 bg-slate-800 text-white font-medium text-sm rounded-lg hover:bg-slate-900 transition">결과 복사하기</button>
             </section>
 
+            <!-- 8. 색상선택기 -->
+            <section id="color-picker" class="tool-content flex-1 min-h-0 flex-col hidden">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <h2 class="text-lg font-semibold text-gray-700">색상선택기</h2>
+                    <a href="https://www.computerhope.com/htmcolor.htm" target="_blank" rel="noopener noreferrer"
+                       class="shrink-0 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-900 transition">
+                        새 창에서 열기 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+                <div class="flex-1 min-h-[500px] bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <iframe
+                        src="https://www.computerhope.com/htmcolor.htm"
+                        title="Computer Hope HTML 색상 코드 및 색상 선택기"
+                        class="w-full h-full min-h-[500px] border-0"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </section>
+
         </div>
     </main>
 
@@ -521,7 +545,7 @@
 
             const targetEl = document.getElementById(toolId);
             targetEl.classList.remove('hidden');
-            if(toolId === 'calculator-tool') {
+            if(toolId === 'calculator-tool' || toolId === 'color-picker') {
                 targetEl.classList.add('flex');
             }
 
