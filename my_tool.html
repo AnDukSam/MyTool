@@ -482,21 +482,26 @@
 
             <!-- 8. 색상선택기 -->
             <section id="color-picker" class="tool-content flex-1 min-h-0 flex-col hidden">
-                <div class="flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-lg font-semibold text-gray-700">색상선택기</h2>
-                    <a href="https://www.computerhope.com/htmcolor.htm" target="_blank" rel="noopener noreferrer"
-                       class="shrink-0 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-900 transition">
-                        새 창에서 열기 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-                    </a>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg font-semibold text-gray-700">HTML 색상 이름 및 코드</h2>
+                        <p class="text-xs text-gray-500 mt-1">색상 칸 또는 HEX 코드를 누르면 코드가 복사됩니다.</p>
+                    </div>
+                    <input id="color-search" type="search" oninput="filterColorRows()"
+                           placeholder="색상 이름 또는 코드 검색..."
+                           class="w-full sm:w-72 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#155DFC]">
                 </div>
-                <div class="flex-1 min-h-[500px] bg-white border border-gray-200 rounded-xl overflow-hidden">
-                    <iframe
-                        src="https://www.computerhope.com/htmcolor.htm"
-                        title="Computer Hope HTML 색상 코드 및 색상 선택기"
-                        class="w-full h-full min-h-[500px] border-0"
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin">
-                    </iframe>
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                    <div class="grid grid-cols-[minmax(90px,1fr)_minmax(130px,1.5fr)_minmax(100px,1fr)] gap-3 px-4 py-3 bg-slate-800 text-white text-sm font-semibold sticky top-0">
+                        <div>Color</div><div>Color Name</div><div>Color Code</div>
+                    </div>
+                    <div id="color-table-body" class="max-h-[calc(100vh-260px)] min-h-[400px] overflow-y-auto divide-y divide-gray-100"></div>
+                    <div id="color-count" class="px-4 py-3 bg-gray-50 text-xs text-gray-500 text-right">색상 목록을 불러오는 중...</div>
+                </div>
+                <p id="color-copy-status" class="mt-3 p-3 rounded-lg text-sm text-center min-h-[40px] text-gray-500">색상 칸이나 코드를 클릭하면 HEX 코드가 복사됩니다.</p>
+                <div class="mt-2 text-xs text-gray-400">
+                    색상 이름 및 코드 참고:
+                    <a href="https://www.computerhope.com/htmcolor.htm" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Computer Hope - HTML Color Codes</a>
                 </div>
             </section>
 
@@ -791,6 +796,90 @@
             const ampm = h < 12 ? "오전" : "오후";
             const h12 = h % 12 === 0 ? 12 : h % 12;
             return `${y}년 ${m}월 ${day}일 ${ampm} ${h12}시 ${min}분`;
+        }
+
+        // [색상선택기] CSS 표준 색상 이름 및 HEX 코드 목록
+        const namedColorList = [
+            "aliceblue", "antiquewhite", "aqua", "aquamarine", "azure", "beige", "bisque", "black",
+            "blanchedalmond", "blue", "blueviolet", "brown", "burlywood", "cadetblue", "chartreuse",
+            "chocolate", "coral", "cornflowerblue", "cornsilk", "crimson", "cyan", "darkblue", "darkcyan",
+            "darkgoldenrod", "darkgray", "darkgreen", "darkgrey", "darkkhaki", "darkmagenta",
+            "darkolivegreen", "darkorange", "darkorchid", "darkred", "darksalmon", "darkseagreen",
+            "darkslateblue", "darkslategray", "darkslategrey", "darkturquoise", "darkviolet", "deeppink",
+            "deepskyblue", "dimgray", "dimgrey", "dodgerblue", "firebrick", "floralwhite", "forestgreen",
+            "fuchsia", "gainsboro", "ghostwhite", "gold", "goldenrod", "gray", "green", "greenyellow",
+            "grey", "honeydew", "hotpink", "indianred", "indigo", "ivory", "khaki", "lavender",
+            "lavenderblush", "lawngreen", "lemonchiffon", "lightblue", "lightcoral", "lightcyan",
+            "lightgoldenrodyellow", "lightgray", "lightgreen", "lightgrey", "lightpink", "lightsalmon",
+            "lightseagreen", "lightskyblue", "lightslategray", "lightslategrey", "lightsteelblue",
+            "lightyellow", "lime", "limegreen", "linen", "magenta", "maroon", "mediumaquamarine",
+            "mediumblue", "mediumorchid", "mediumpurple", "mediumseagreen", "mediumslateblue",
+            "mediumspringgreen", "mediumturquoise", "mediumvioletred", "midnightblue", "mintcream",
+            "mistyrose", "moccasin", "navajowhite", "navy", "oldlace", "olive", "olivedrab", "orange",
+            "orangered", "orchid", "palegoldenrod", "palegreen", "paleturquoise", "palevioletred",
+            "papayawhip", "peachpuff", "peru", "pink", "plum", "powderblue", "purple", "rebeccapurple",
+            "red", "rosybrown", "royalblue", "saddlebrown", "salmon", "sandybrown", "seagreen",
+            "seashell", "sienna", "silver", "skyblue", "slateblue", "slategray", "slategrey", "snow",
+            "springgreen", "steelblue", "tan", "teal", "thistle", "tomato", "turquoise", "violet",
+            "wheat", "white", "whitesmoke", "yellow", "yellowgreen"
+        ];
+
+        function getColorHex(colorName) {
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d");
+            context.fillStyle = "#000000";
+            context.fillStyle = colorName;
+            const value = context.fillStyle;
+            if (value.startsWith("#")) return value.toUpperCase();
+            const match = value.match(/\d+/g);
+            if (!match || match.length < 3) return "";
+            return "#" + match.slice(0, 3).map(v => Number(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+        }
+
+        function renderColorTable() {
+            const container = document.getElementById("color-table-body");
+            if (!container) return;
+            container.innerHTML = "";
+            namedColorList.forEach(name => {
+                const hex = getColorHex(name);
+                const row = document.createElement("button");
+                row.type = "button";
+                row.className = "color-row w-full grid grid-cols-[minmax(90px,1fr)_minmax(130px,1.5fr)_minmax(100px,1fr)] gap-3 items-center px-4 py-2.5 text-left hover:bg-blue-50 transition text-sm";
+                row.dataset.search = (name + " " + hex).toLowerCase();
+                row.innerHTML = `
+                    <span class="h-8 rounded border border-black/10 shadow-inner" style="background-color:${name}"></span>
+                    <span class="font-medium text-gray-700">${name}</span>
+                    <span class="font-mono text-blue-700">${hex}</span>`;
+                row.addEventListener("click", () => copyColorCode(hex));
+                container.appendChild(row);
+            });
+            filterColorRows();
+        }
+
+        function filterColorRows() {
+            const query = (document.getElementById("color-search")?.value || "").trim().toLowerCase();
+            const rows = document.querySelectorAll("#color-table-body .color-row");
+            let visible = 0;
+            rows.forEach(row => {
+                const show = row.dataset.search.includes(query);
+                row.classList.toggle("hidden", !show);
+                if (show) visible++;
+            });
+            const count = document.getElementById("color-count");
+            if (count) count.textContent = query ? `${visible}개 색상 표시 (전체 ${rows.length}개)` : `전체 ${rows.length}개 색상`;
+        }
+
+        async function copyColorCode(hex) {
+            try {
+                await navigator.clipboard.writeText(hex);
+                const status = document.getElementById("color-copy-status");
+                status.textContent = `${hex} 복사 완료!`;
+                status.className = "mt-3 p-3 rounded-lg text-sm text-center min-h-[40px] msg-success";
+            } catch (error) {
+                const status = document.getElementById("color-copy-status");
+                status.textContent = "코드 복사에 실패했습니다. 브라우저 권한을 확인해주세요.";
+                status.className = "mt-3 p-3 rounded-lg text-sm text-center min-h-[40px] msg-error";
+            }
         }
 
         // [로또 번호 추출] 로직
