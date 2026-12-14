@@ -26,6 +26,16 @@
             background-color: #1248cc !important;
         }
 
+        /* 색상선택기 반응형 표 */
+        .color-grid {
+            grid-template-columns: minmax(48px, 0.75fr) minmax(0, 1.25fr) minmax(88px, 1fr);
+        }
+        @media (min-width: 640px) {
+            .color-grid {
+                grid-template-columns: minmax(90px, 1fr) minmax(130px, 1.5fr) minmax(110px, 1fr);
+            }
+        }
+
         /* 로또 공 스타일 */
         .lotto-ball {
             width: 42px;
@@ -482,23 +492,33 @@
 
             <!-- 8. 색상선택기 -->
             <section id="color-picker" class="tool-content flex-1 min-h-0 flex-col hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                <div class="flex flex-col gap-3 mb-4">
                     <div>
                         <h2 class="text-lg font-semibold text-gray-700">HTML 색상 이름 및 코드</h2>
-                        <p class="text-xs text-gray-500 mt-1">색상 칸 또는 HEX 코드를 누르면 코드가 복사됩니다.</p>
+                        <p class="text-xs text-gray-500 mt-1">색상 칸 또는 HEX 코드를 누르면 설정한 형식으로 복사됩니다.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input id="color-copy-hash" type="checkbox" checked class="w-4 h-4 accent-blue-600">
+                            <span># 포함해서 복사</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input id="color-copy-uppercase" type="checkbox" class="w-4 h-4 accent-blue-600">
+                            <span>대문자로 복사</span>
+                        </label>
                     </div>
                     <input id="color-search" type="search" oninput="filterColorRows()"
                            placeholder="색상 이름 또는 코드 검색..."
-                           class="w-full sm:w-72 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#155DFC]">
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#155DFC]">
                 </div>
                 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
-                    <div class="grid grid-cols-[minmax(90px,1fr)_minmax(130px,1.5fr)_minmax(100px,1fr)] gap-3 px-4 py-3 bg-slate-800 text-white text-sm font-semibold sticky top-0">
-                        <div>Color</div><div>Color Name</div><div>Color Code</div>
+                    <div class="color-grid grid gap-2 px-3 sm:px-4 py-3 bg-slate-800 text-white text-xs sm:text-sm font-semibold text-center">
+                        <div>Color</div><div>Name</div><div>Code (HEX)</div>
                     </div>
-                    <div id="color-table-body" class="max-h-[calc(100vh-260px)] min-h-[400px] overflow-y-auto divide-y divide-gray-100"></div>
+                    <div id="color-table-body" class="max-h-[calc(100vh-300px)] min-h-[300px] overflow-y-auto divide-y divide-gray-100"></div>
                     <div id="color-count" class="px-4 py-3 bg-gray-50 text-xs text-gray-500 text-right">색상 목록을 불러오는 중...</div>
                 </div>
-                <p id="color-copy-status" class="mt-3 p-3 rounded-lg text-sm text-center min-h-[40px] text-gray-500">색상 칸이나 코드를 클릭하면 HEX 코드가 복사됩니다.</p>
+                <p id="color-copy-status" class="mt-3 p-3 rounded-lg text-sm text-center min-h-[40px] text-gray-500">색상 칸이나 코드를 클릭하면 설정한 형식으로 복사됩니다.</p>
                 <div class="mt-2 text-xs text-gray-400">
                     색상 이름 및 코드 참고:
                     <a href="https://www.computerhope.com/htmcolor.htm" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Computer Hope - HTML Color Codes</a>
@@ -555,6 +575,9 @@
             targetEl.classList.remove('hidden');
             if(toolId === 'calculator-tool' || toolId === 'color-picker') {
                 targetEl.classList.add('flex');
+            }
+            if(toolId === 'color-picker') {
+                ensureColorTableRendered();
             }
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -839,24 +862,40 @@
             return "#" + match.slice(0, 3).map(v => Number(v).toString(16).padStart(2, "0")).join("").toUpperCase();
         }
 
+        let colorTableRendered = false;
+
         function renderColorTable() {
             const container = document.getElementById("color-table-body");
             if (!container) return;
             container.innerHTML = "";
             namedColorList.forEach(name => {
-                const hex = getColorHex(name);
+                const hex = getColorHex(name).toUpperCase();
                 const row = document.createElement("button");
                 row.type = "button";
-                row.className = "color-row w-full grid grid-cols-[minmax(90px,1fr)_minmax(130px,1.5fr)_minmax(100px,1fr)] gap-3 items-center px-4 py-2.5 text-left hover:bg-blue-50 transition text-sm";
+                row.className = "color-row color-grid grid w-full gap-2 items-center px-3 sm:px-4 py-2.5 hover:bg-blue-50 transition text-xs sm:text-sm text-center";
                 row.dataset.search = (name + " " + hex).toLowerCase();
                 row.innerHTML = `
-                    <span class="h-8 rounded border border-black/10 shadow-inner" style="background-color:${name}"></span>
-                    <span class="font-medium text-gray-700">${name}</span>
-                    <span class="font-mono text-blue-700">${hex}</span>`;
+                    <span class="h-8 w-full rounded border border-black/10 shadow-inner" style="background-color:${name}" aria-label="${name}"></span>
+                    <span class="font-medium text-gray-700 min-w-0 break-words">${name}</span>
+                    <span class="font-mono text-blue-700 text-center min-w-0 break-all">${hex}</span>`;
                 row.addEventListener("click", () => copyColorCode(hex));
                 container.appendChild(row);
             });
+            colorTableRendered = true;
             filterColorRows();
+        }
+
+        function ensureColorTableRendered() {
+            const container = document.getElementById("color-table-body");
+            if (container && (!colorTableRendered || container.children.length === 0)) {
+                try {
+                    renderColorTable();
+                } catch (error) {
+                    const count = document.getElementById("color-count");
+                    if (count) count.textContent = "색상 목록을 표시하지 못했습니다. 페이지를 새로고침해주세요.";
+                    console.error("Color table render failed:", error);
+                }
+            }
         }
 
         function filterColorRows() {
@@ -873,10 +912,27 @@
         }
 
         async function copyColorCode(hex) {
+            const includeHash = document.getElementById("color-copy-hash")?.checked ?? true;
+            const uppercase = document.getElementById("color-copy-uppercase")?.checked ?? false;
+            let copyValue = includeHash ? hex : hex.replace(/^#/, "");
+            copyValue = uppercase ? copyValue.toUpperCase() : copyValue.toLowerCase();
+
             try {
-                await navigator.clipboard.writeText(hex);
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(copyValue);
+                } else {
+                    const temp = document.createElement("textarea");
+                    temp.value = copyValue;
+                    temp.style.position = "fixed";
+                    temp.style.opacity = "0";
+                    document.body.appendChild(temp);
+                    temp.select();
+                    const copied = document.execCommand("copy");
+                    temp.remove();
+                    if (!copied) throw new Error("Copy command failed");
+                }
                 const status = document.getElementById("color-copy-status");
-                status.textContent = `${hex} 복사 완료!`;
+                status.textContent = `${copyValue} 복사 완료!`;
                 status.className = "mt-3 p-3 rounded-lg text-sm text-center min-h-[40px] msg-success";
             } catch (error) {
                 const status = document.getElementById("color-copy-status");
