@@ -522,16 +522,24 @@
                                 <span>표준 헤더 적용</span>
                             </label>
                             <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>태그, 속성 소문자로</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-multiple-spaces" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>띄어쓰기 한 번만</span>
                             </label>
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-line-trim" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>줄 앞뒤 공백 제거</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-ellipsis" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>점 세 개(...)를 말줄임표(…)로 변경</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-space-entity" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>&amp;#x20;을 공백으로 변경</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>태그, 속성, 값을 소문자로</span>
                             </label>
                         </div>
                     </div>
@@ -1037,15 +1045,6 @@
                 }
             }
 
-            // 태그 이름과 속성 이름을 소문자로 변환
-            if (document.getElementById("subtitle-fix-tags")?.checked) {
-                result = result.replace(/<[^<>\r\n]+>/g, tag => {
-                    return tag
-                        .replace(/^(<\s*\/?\s*)([a-z][a-z0-9:-]*)/i, (match, opening, name) => opening + name.toLowerCase())
-                        .replace(/(\s+[a-z_:][a-z0-9:_.-]*)(?=\s*=)/gi, attribute => attribute.toLowerCase());
-                });
-            }
-
             // 연속된 일반 공백/탭을 한 칸으로 축소
             if (document.getElementById("subtitle-fix-multiple-spaces")?.checked) {
                 result = result.replace(/[ \t]{2,}/g, " ");
@@ -1054,6 +1053,42 @@
             // 각 줄의 맨 앞과 맨 뒤 공백/탭 제거
             if (document.getElementById("subtitle-fix-line-trim")?.checked) {
                 result = result.split(/\r\n|\n|\r/).map(line => line.replace(/^[ \t]+|[ \t]+$/g, "")).join("\r\n");
+            }
+
+            // 연속된 마침표 세 개 이상을 유니코드 말줄임표로 변경
+            if (document.getElementById("subtitle-fix-ellipsis")?.checked) {
+                result = result.replace(/\.{3,}/g, "…");
+            }
+
+            // HTML 공백 엔티티를 실제 공백 문자로 변경
+            if (document.getElementById("subtitle-fix-space-entity")?.checked) {
+                result = result.replace(/&#x20;/gi, " ");
+            }
+
+            // 태그명, 속성명, 속성값을 소문자로 변경하고 P 태그의 class는 krcc로 통일
+            if (document.getElementById("subtitle-fix-tags")?.checked) {
+                result = result.replace(/<[^<>\r\n]+>/g, tag => {
+                    let normalized = tag
+                        .replace(/^(<\s*\/?\s*)([a-z][a-z0-9:-]*)/i, (match, opening, name) => opening + name.toLowerCase())
+                        .replace(/([a-z_:][a-z0-9:_.-]*)(\s*=\s*)("([^"]*)"|'([^']*)'|[^\s>]+)/gi,
+                            (match, attrName, equals, quotedValue, doubleValue, singleValue) => {
+                                const value = quotedValue
+                                    ? quotedValue[0] + quotedValue.slice(1, -1).toLowerCase() + quotedValue[0]
+                                    : quotedValue;
+                                return attrName.toLowerCase() + equals + (value || "").toLowerCase();
+                            });
+
+                    // 여는 P 태그의 class 값은 기존 이름과 관계없이 krcc로 통일
+                    if (/^<\s*p(?:\s|>)/i.test(normalized)) {
+                        if (/\bclass\s*=/i.test(normalized)) {
+                            normalized = normalized.replace(/(\bclass\s*=\s*)("[^"]*"|'[^']*'|[^\s>]+)/i, "$1krcc");
+                        } else {
+                            normalized = normalized.replace(/^<\s*p\b/i, match => match) ;
+                            normalized = normalized.replace(/>$/, ' class=krcc>');
+                        }
+                    }
+                    return normalized;
+                });
             }
 
             return result;
