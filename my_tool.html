@@ -546,6 +546,10 @@
                                 <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>태그, 속성, 값을 소문자로</span>
                             </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-font-attrs" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>FONT 태그의 face, size 속성 제거</span>
+                            </label>
                         </div>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white">
@@ -1092,6 +1096,27 @@
                             .replace(/^\r\n/, "");
                         return bodyOpen + "\r\n" + normalizedBody + "\r\n" + bodyClose;
                     });
+            }
+
+            // FONT 태그에서 face/size 속성을 제거하고, 남은 속성이 없으면 FONT 태그 자체도 제거
+            if (document.getElementById("subtitle-fix-font-attrs")?.checked) {
+                const fontStack = [];
+                result = result.replace(/<\/?\s*font\b[^>]*>/gi, tag => {
+                    if (/^<\s*\/\s*font\b/i.test(tag)) {
+                        const keepClosingTag = fontStack.length ? fontStack.pop() : true;
+                        return keepClosingTag ? "</font>" : "";
+                    }
+
+                    let attributes = tag.replace(/^<\s*font\b/i, "").replace(/>$/, "");
+                    attributes = attributes.replace(/\s+(?:face|size)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+                    if (!attributes.trim()) {
+                        fontStack.push(false);
+                        return "";
+                    }
+
+                    fontStack.push(true);
+                    return "<font" + attributes + ">";
+                });
             }
 
             // 태그명, 속성명, 속성값을 소문자로 변경하고 P 태그의 class는 krcc로 통일
