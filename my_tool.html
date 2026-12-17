@@ -69,6 +69,19 @@
                 overflow: visible !important;
             }
 
+            /* 자막 편집 영역도 모바일에서는 위아래로 배치 */
+            #subtitle-container {
+                display: flex !important;
+                flex-direction: column;
+                min-height: 0 !important;
+                height: auto !important;
+            }
+
+            #subtitle-container > div {
+                width: 100%;
+                min-height: 280px;
+            }
+
             /* 가사 변환 입력 영역은 모바일에서 세로로 쌓아 문서 스크롤 사용 */
             #lyrics-container {
                 display: flex !important;
@@ -296,6 +309,10 @@
                 <i class="fa-solid fa-music w-5"></i>
                 <span>JSON 가사 변환</span>
             </button>
+            <button onclick="switchTab('subtitle-editor')" id="btn-subtitle-editor" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-closed-captioning w-5"></i>
+                <span>자막 정리</span>
+            </button>
             <button onclick="switchTab('calculator-tool')" id="btn-calculator-tool" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition text-slate-300 hover:bg-slate-800 hover:text-white">
                 <i class="fa-solid fa-calculator w-5"></i>
                 <span>각종 계산기</span>
@@ -471,6 +488,46 @@
                     <textarea id="extra-input" placeholder="" class="w-full h-full p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-none outline-none hidden"></textarea>
                     <textarea id="trans-input" placeholder="" class="w-full h-full p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-none outline-none hidden"></textarea>
                     <textarea id="json-output" placeholder="변환된 결과가 여기에 표시됩니다..." class="w-full h-full p-4 font-mono text-sm border-2 border-gray-300 rounded-xl bg-gray-100 resize-none outline-none" readonly></textarea>
+                </div>
+            </section>
+
+            <!-- 6. 자막 정리 -->
+            <section id="subtitle-editor" class="tool-content flex-1 flex flex-col h-full hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">자막 정리</h2>
+                    <p class="text-sm text-gray-500">SMI 및 SRT 자막 내용을 편집하고 수정하기 위한 작업 공간입니다.</p>
+                </div>
+
+                <div class="bg-slate-800 text-white p-4 rounded-xl shadow-xs mb-4 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="text-sm font-medium">자막 편집 도구</div>
+                        <div class="flex flex-wrap items-center gap-4 text-sm">
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="subtitle-format" value="smi" checked>
+                                <span>SMI</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="subtitle-format" value="srt">
+                                <span>SRT</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg opacity-70 cursor-not-allowed" disabled>파일 열기</button>
+                        <button type="button" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg opacity-70 cursor-not-allowed" disabled>수정 내용 적용</button>
+                        <button type="button" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg opacity-70 cursor-not-allowed" disabled>파일 저장</button>
+                    </div>
+                </div>
+
+                <div id="subtitle-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 pb-2" style="min-height: 400px;">
+                    <div class="flex flex-col min-h-[300px]">
+                        <label for="subtitle-source" class="block text-sm font-semibold text-gray-700 mb-2">원본 자막</label>
+                        <textarea id="subtitle-source" placeholder="SMI 또는 SRT 자막 내용을 여기에 붙여넣으세요..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-y outline-none"></textarea>
+                    </div>
+                    <div class="flex flex-col min-h-[300px]">
+                        <label for="subtitle-result" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과</label>
+                        <textarea id="subtitle-result" placeholder="수정된 자막 내용이 여기에 표시됩니다..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl bg-gray-100 resize-y outline-none" readonly></textarea>
+                    </div>
                 </div>
             </section>
 
