@@ -1146,6 +1146,11 @@
                 });
             }
 
+            // SMI 끝부분의 BODY/SAMI 닫는 태그를 정리하고, 없으면 추가
+            result = result.replace(/(?:\r\n|\r|\n)*\s*<\/body\s*>\s*<\/sami\s*>(?:\r\n|\r|\n)*\s*$/i, "");
+            result = result.replace(/(?:\r\n|\r|\n)+\s*$/g, "");
+            result = result.replace(/\s*$/g, "") + "\r\n</body>\r\n</sami>";
+
             return result;
         }
 
