@@ -1024,14 +1024,14 @@
             "</head>",
             "<body>",
             ""
-        ].join("\\r\\n");
+        ].join("\r\n");
 
         function normalizeSubtitleText(text) {
             let result = text;
 
             // 표준 헤더: 첫 번째 <sync start= 이전의 기존 헤더를 표준 헤더로 교체
             if (document.getElementById("subtitle-fix-header")?.checked) {
-                const syncMatch = result.match(/<\\s*sync\\s+start\\s*=/i);
+                const syncMatch = result.match(/<\s*sync\s+start\s*=/i);
                 if (syncMatch && syncMatch.index !== undefined) {
                     result = STANDARD_SMI_HEADER + result.slice(syncMatch.index);
                 }
@@ -1039,21 +1039,21 @@
 
             // 태그 이름과 속성 이름을 소문자로 변환
             if (document.getElementById("subtitle-fix-tags")?.checked) {
-                result = result.replace(/<[^<>\\r\\n]+>/g, tag => {
+                result = result.replace(/<[^<>\r\n]+>/g, tag => {
                     return tag
-                        .replace(/^(<\\s*\\/?\\s*)([a-z][a-z0-9:-]*)/i, (match, opening, name) => opening + name.toLowerCase())
-                        .replace(/(\\s+[a-z_:][a-z0-9:_.-]*)(?=\\s*=)/gi, attribute => attribute.toLowerCase());
+                        .replace(/^(<\s*\/?\s*)([a-z][a-z0-9:-]*)/i, (match, opening, name) => opening + name.toLowerCase())
+                        .replace(/(\s+[a-z_:][a-z0-9:_.-]*)(?=\s*=)/gi, attribute => attribute.toLowerCase());
                 });
             }
 
             // 연속된 일반 공백/탭을 한 칸으로 축소
             if (document.getElementById("subtitle-fix-multiple-spaces")?.checked) {
-                result = result.replace(/[ \\t]{2,}/g, " ");
+                result = result.replace(/[ \t]{2,}/g, " ");
             }
 
             // 각 줄의 맨 앞과 맨 뒤 공백/탭 제거
             if (document.getElementById("subtitle-fix-line-trim")?.checked) {
-                result = result.split(/\\r\\n|\\n|\\r/).map(line => line.replace(/^[ \\t]+|[ \\t]+$/g, "")).join("\\r\\n");
+                result = result.split(/\r\n|\n|\r/).map(line => line.replace(/^[ \t]+|[ \t]+$/g, "")).join("\r\n");
             }
 
             return result;
