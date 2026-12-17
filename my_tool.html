@@ -1063,7 +1063,7 @@
             // &nbsp;를 일반 공백으로 바꾸되, SMI의 자막 종료 표시인 <p class=krcc>&nbsp;는 보존
             if (document.getElementById("subtitle-fix-space-entity")?.checked) {
                 const preservedMarkers = [];
-                result = result.replace(/(<\s*p\b(?=[^>]*\bclass\s*=\s*["']?krcc\b)[^>]*>)(\s*&nbsp;)(?=\s*(?:<\/p\s*>|<\s*sync\b|$))/gi,
+                result = result.replace(/(<\s*p\b(?=[^>]*\bclass\s*=)[^>]*>)(\s*&nbsp;)(?=\s*(?:<\/p\s*>|<\s*sync\b|$))/gi,
                     (match) => {
                         const token = "__SMI_NBSP_MARKER_" + preservedMarkers.length + "__";
                         preservedMarkers.push(match);
