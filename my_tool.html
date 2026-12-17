@@ -554,6 +554,10 @@
                                 <input id="subtitle-fix-font-attrs" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>FONT 태그의 face, size 속성 제거</span>
                             </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-font-color" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>FONT 태그의 color 속성을 표준화</span>
+                            </label>
                         </div>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white flex flex-col h-[280px] min-h-0">
@@ -1240,6 +1244,35 @@
 
                     fontStack.push(true);
                     return "<font" + attributes + ">";
+                });
+            }
+
+            // FONT 태그의 color 속성을 표준 형식으로 변경
+            if (document.getElementById("subtitle-fix-font-color")?.checked) {
+                result = result.replace(/<\s*font\b[^>]*>/gi, tag => {
+                    const colorMatch = tag.match(/\bcolor\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+                    if (!colorMatch) return tag;
+
+                    const colorValue = (colorMatch[1] ?? colorMatch[2] ?? colorMatch[3] ?? "").trim().toLowerCase();
+                    let hex = "";
+
+                    // CSS 색상 이름은 색상 선택 메뉴의 공통 목록과 변환 함수를 사용
+                    if (namedColorList.includes(colorValue)) {
+                        hex = getColorHex(colorValue).toLowerCase();
+                    } else if (/^#[0-9a-f]{6}$/i.test(colorValue)) {
+                        hex = colorValue.toLowerCase();
+                    } else if (/^[0-9a-f]{6}$/i.test(colorValue)) {
+                        hex = "#" + colorValue.toLowerCase();
+                    } else if (/^#[0-9a-f]{3}$/i.test(colorValue)) {
+                        hex = "#" + colorValue.slice(1).split("").map(char => char + char).join("").toLowerCase();
+                    } else if (/^[0-9a-f]{3}$/i.test(colorValue)) {
+                        hex = "#" + colorValue.split("").map(char => char + char).join("").toLowerCase();
+                    }
+
+                    // 유효한 색상값만 표준화하고, 알 수 없는 값은 원본을 보존
+                    if (!hex) return tag;
+
+                    return tag.replace(/\bcolor\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i, 'color="' + hex + '"');
                 });
             }
 
