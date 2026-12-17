@@ -241,7 +241,7 @@
             </button>
             <button onclick="switchTab('color-picker')" id="btn-color-picker" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition text-slate-300 hover:bg-slate-800 hover:text-white">
                 <i class="fa-solid fa-palette w-5"></i>
-                <span>색상선택기</span>
+                <span>색상 선택</span>
             </button>
         </nav>
     </aside>
@@ -252,6 +252,10 @@
 
             <!-- 1. 날짜 생성 툴 -->
             <section id="date-generator" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">날짜 생성</h2>
+                    <p class="text-sm text-gray-500">선택한 연도와 월의 날짜 목록을 원하는 형식으로 만들어 복사합니다.</p>
+                </div>
                 <div class="flex gap-4 mb-6">
                     <div class="flex-1">
                         <label class="block text-sm font-medium text-gray-600 mb-1">년도</label>
@@ -285,6 +289,10 @@
 
             <!-- 2. 텍스트 버튼 생성 툴 -->
             <section id="text-button-gen" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">텍스트 버튼 생성</h2>
+                    <p class="text-sm text-gray-500">입력한 각 줄을 개별 버튼으로 만들고, 버튼을 눌러 해당 텍스트를 복사합니다.</p>
+                </div>
                 <textarea id="text-input-area" rows="6" placeholder="버튼으로 만들 텍스트를 줄바꿈으로 입력하세요.&#10;예:&#10;떡볶이&#10;돈가스" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#155DFC] mb-4 resize-vertical"></textarea>
                 <button onclick="createButtons()" class="w-full px-5 py-2 btn-primary text-white font-medium rounded-lg transition mb-4">버튼 생성</button>
 
@@ -295,6 +303,10 @@
 
             <!-- 3. 순서 붙이기 툴 -->
             <section id="order-attach" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">순서 붙이기</h2>
+                    <p class="text-sm text-gray-500">입력한 문장이나 항목 앞에 원하는 번호 또는 기호를 붙여 정리합니다.</p>
+                </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-600 mb-1" for="order-style-select">머릿말 스타일</label>
                     <select id="order-style-select" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#155DFC] bg-white cursor-pointer">
@@ -322,6 +334,10 @@
 
             <!-- 4. 교통 위반 신고 툴 -->
             <section id="traffic-report" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">교통 위반 신고</h2>
+                    <p class="text-sm text-gray-500">차량 번호와 위반 일시, 장소 및 내용을 입력해 신고 제목과 내용을 간편하게 복사합니다.</p>
+                </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-600 mb-1" for="txtNumber">위반 대상 차량 번호</label>
                     <input type="text" id="txtNumber" placeholder="예: 12가3456" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#155DFC]">
@@ -363,6 +379,10 @@
 
             <!-- 5. JSON 가사 변환 툴 -->
             <section id="json-lyrics" class="tool-content flex-1 flex flex-col h-full hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">JSON 가사 변환</h2>
+                    <p class="text-sm text-gray-500">스포티파이 가사 JSON 데이터를 한국어·영어·일본어 가사 형식으로 변환합니다.</p>
+                </div>
                 <div class="bg-slate-800 text-white p-4 rounded-xl shadow-xs mb-4 flex flex-col gap-3">
                     <div class="flex justify-between items-center flex-wrap gap-4">
                         <div>
@@ -391,6 +411,10 @@
 
             <!-- 6. 각종 계산기 툴 -->
             <section id="calculator-tool" class="tool-content flex-col items-start hidden max-w-2xl w-full">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">각종 계산기</h2>
+                    <p class="text-sm text-gray-500">원가와 판매가를 이용해 매출 총이익률과 목표 이익률에 따른 판매가를 계산합니다.</p>
+                </div>
                 <!-- 첫 번째 계산기: 매출 총이익률 -->
                 <div class="calc-wrapper">
                     <h3>매출 총이익률</h3>
@@ -469,6 +493,10 @@
 
             <!-- 7. 로또 번호 추출 툴 -->
             <section id="lotto-generator" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-1">로또 번호 추출</h2>
+                    <p class="text-sm text-gray-500">원하는 게임 수를 선택해 1~45 사이의 중복 없는 로또 번호를 무작위로 추출합니다.</p>
+                </div>
                 <div class="mb-6 flex gap-4 items-center">
                     <div class="flex-1">
                         <label class="block text-sm font-medium text-gray-600 mb-1">추출 게임 수</label>
@@ -494,8 +522,8 @@
             <section id="color-picker" class="tool-content flex-1 min-h-0 flex-col hidden">
                 <div class="flex flex-col gap-3 mb-4">
                     <div>
-                        <h2 class="text-lg font-semibold text-gray-700">HTML 색상 이름 및 코드</h2>
-                        <p class="text-xs text-gray-500 mt-1">색상 칸 또는 HEX 코드를 누르면 설정한 형식으로 복사됩니다.</p>
+                        <h2 class="text-xl font-bold text-gray-800 mb-1">색상 선택</h2>
+                        <p class="text-sm text-gray-500">색상 이름과 HEX 코드를 확인하고, 원하는 복사 형식을 설정해 코드를 복사합니다.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                         <label class="inline-flex items-center gap-2 cursor-pointer">
