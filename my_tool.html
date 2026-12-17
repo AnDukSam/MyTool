@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>개인 유틸리티</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -24,6 +24,71 @@
         }
         .btn-primary:hover {
             background-color: #1248cc !important;
+        }
+
+        /* 스마트폰 세로 화면: 문서 전체를 스크롤하고 하단 브라우저 툴바 공간 확보 */
+        @media (max-width: 767px) {
+            html {
+                min-height: 100%;
+                height: auto;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            body {
+                height: auto !important;
+                min-height: 100vh;
+                min-height: 100dvh;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                display: flex;
+                flex-direction: column;
+            }
+
+            body > main {
+                flex: 1 0 auto;
+                width: 100%;
+                height: auto !important;
+                min-height: 0;
+                overflow: visible !important;
+            }
+
+            body > main > div {
+                flex: 1 0 auto;
+                min-height: 0;
+                height: auto;
+                overflow: visible !important;
+                padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
+            }
+
+            .tool-content {
+                flex: 0 0 auto !important;
+                width: 100%;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+            /* 가사 변환 입력 영역은 모바일에서 세로로 쌓아 문서 스크롤 사용 */
+            #lyrics-container {
+                display: flex !important;
+                flex-direction: column;
+                min-height: 0 !important;
+                height: auto !important;
+            }
+
+            #lyrics-container textarea {
+                width: 100%;
+                min-height: 220px;
+                height: 220px !important;
+                flex: none;
+            }
+
+            /* 브라우저 하단 도구막대에 마지막 항목이 가려지지 않도록 여유 공간 */
+            #color-table-body {
+                max-height: 60vh;
+                max-height: 60dvh;
+            }
         }
 
         /* 색상선택기 반응형 표 */
