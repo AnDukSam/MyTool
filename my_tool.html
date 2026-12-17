@@ -251,7 +251,7 @@
         <div class="flex-1 p-4 md:p-8 overflow-y-auto bg-gray-50 flex flex-col">
 
             <!-- 1. 날짜 생성 툴 -->
-            <section id="date-generator" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200">
+            <section id="date-generator" class="tool-content flex-1 flex flex-col h-full">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-gray-800 mb-1">날짜 생성</h2>
                     <p class="text-sm text-gray-500">선택한 연도와 월의 날짜 목록을 원하는 형식으로 만들어 복사합니다.</p>
@@ -288,7 +288,7 @@
             </section>
 
             <!-- 2. 텍스트 버튼 생성 툴 -->
-            <section id="text-button-gen" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+            <section id="text-button-gen" class="tool-content flex-1 flex flex-col h-full hidden">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-gray-800 mb-1">텍스트 버튼 생성</h2>
                     <p class="text-sm text-gray-500">입력한 각 줄을 개별 버튼으로 만들고, 버튼을 눌러 해당 텍스트를 복사합니다.</p>
@@ -302,7 +302,7 @@
             </section>
 
             <!-- 3. 순서 붙이기 툴 -->
-            <section id="order-attach" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+            <section id="order-attach" class="tool-content flex-1 flex flex-col h-full hidden">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-gray-800 mb-1">순서 붙이기</h2>
                     <p class="text-sm text-gray-500">입력한 문장이나 항목 앞에 원하는 번호 또는 기호를 붙여 정리합니다.</p>
@@ -333,7 +333,7 @@
             </section>
 
             <!-- 4. 교통 위반 신고 툴 -->
-            <section id="traffic-report" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+            <section id="traffic-report" class="tool-content flex-1 flex flex-col h-full hidden">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-gray-800 mb-1">교통 위반 신고</h2>
                     <p class="text-sm text-gray-500">차량 번호와 위반 일시, 장소 및 내용을 입력해 신고 제목과 내용을 간편하게 복사합니다.</p>
@@ -410,7 +410,7 @@
             </section>
 
             <!-- 6. 각종 계산기 툴 -->
-            <section id="calculator-tool" class="tool-content flex-col items-start hidden max-w-2xl w-full">
+            <section id="calculator-tool" class="tool-content flex-1 flex flex-col h-full hidden">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-gray-800 mb-1">각종 계산기</h2>
                     <p class="text-sm text-gray-500">원가와 판매가를 이용해 매출 총이익률과 목표 이익률에 따른 판매가를 계산합니다.</p>
@@ -492,7 +492,7 @@
             </section>
 
             <!-- 7. 로또 번호 추출 툴 -->
-            <section id="lotto-generator" class="tool-content max-w-2xl bg-white p-6 rounded-xl shadow-xs border border-gray-200 hidden">
+            <section id="lotto-generator" class="tool-content flex-1 flex flex-col h-full hidden">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-gray-800 mb-1">로또 번호 추출</h2>
                     <p class="text-sm text-gray-500">원하는 게임 수를 선택해 1~45 사이의 중복 없는 로또 번호를 무작위로 추출합니다.</p>
@@ -519,7 +519,7 @@
             </section>
 
             <!-- 8. 색상선택기 -->
-            <section id="color-picker" class="tool-content flex-1 min-h-0 flex-col hidden">
+            <section id="color-picker" class="tool-content flex-1 flex flex-col h-full hidden">
                 <div class="flex flex-col gap-3 mb-4">
                     <div>
                         <h2 class="text-xl font-bold text-gray-800 mb-1">색상 선택</h2>
@@ -601,9 +601,7 @@
 
             const targetEl = document.getElementById(toolId);
             targetEl.classList.remove('hidden');
-            if(toolId === 'calculator-tool' || toolId === 'color-picker') {
-                targetEl.classList.add('flex');
-            }
+            targetEl.classList.add('flex');
             if(toolId === 'color-picker') {
                 ensureColorTableRendered();
             }
