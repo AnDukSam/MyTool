@@ -566,6 +566,10 @@
                                 <input id="subtitle-fix-font-color" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>FONT 태그의 color 속성을 표준화</span>
                             </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-close-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>P 태그 내부의 미종료 태그 자동 닫기</span>
+                            </label>
                         </div>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white flex flex-col h-[280px] min-h-0">
@@ -686,6 +690,10 @@
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-ande" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>안돼 → 안 돼</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-ending" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>앤딩 → 엔딩</span>
                             </label>
                         </div>
                     </div>
@@ -1289,6 +1297,47 @@
                     });
             }
 
+            // 각 SYNC 블록 안에서 P 태그를 제외한 미종료 태그를 닫음
+            if (document.getElementById("subtitle-fix-close-tags")?.checked) {
+                result = result.replace(/(<\s*body\b[^>]*>)([\s\S]*?)(<\s*\/\s*body\s*>)/i,
+                    (match, bodyOpen, bodyContent, bodyClose) => {
+                        const syncTags = [...bodyContent.matchAll(/<\s*sync\b[^>]*>/gi)];
+                        if (!syncTags.length) return match;
+
+                        const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+                        const prefix = bodyContent.slice(0, syncTags[0].index);
+                        const blocks = syncTags.map((syncMatch, index) => {
+                            const start = syncMatch.index;
+                            const end = index + 1 < syncTags.length ? syncTags[index + 1].index : bodyContent.length;
+                            let block = bodyContent.slice(start, end);
+                            const openTags = [];
+
+                            block = block.replace(/<\s*(\/?)\s*([a-z][a-z0-9:-]*)\b[^>]*>/gi, (tag, closing, rawName) => {
+                                const name = rawName.toLowerCase();
+
+                                // P 태그는 SMI에서 닫지 않는 관례이므로 처리 대상에서 제외
+                                if (name === "p" || name === "sync" || voidTags.has(name)) return tag;
+
+                                if (closing) {
+                                    const found = openTags.lastIndexOf(name);
+                                    if (found !== -1) openTags.splice(found);
+                                } else if (!/\/\s*>$/.test(tag)) {
+                                    openTags.push(name);
+                                }
+                                return tag;
+                            });
+
+                            if (openTags.length) {
+                                block = block.replace(/[ \t]*(?:\r\n|\r|\n)*[ \t]*$/, "") +
+                                    openTags.reverse().map(name => "</" + name + ">").join("");
+                            }
+                            return block;
+                        });
+
+                        return bodyOpen + prefix + blocks.join("") + bodyClose;
+                    });
+            }
+
             // FONT 태그에서 face/size 속성을 제거하고, 남은 속성이 없으면 FONT 태그 자체도 제거
             if (document.getElementById("subtitle-fix-font-attrs")?.checked) {
                 const fontStack = [];
@@ -1450,6 +1499,9 @@
             }
             if (document.getElementById("subtitle-spelling-ande")?.checked) {
                 result = result.replace(/안돼/g, "안 돼");
+            }
+            if (document.getElementById("subtitle-spelling-ending")?.checked) {
+                result = result.replace(/앤딩/g, "엔딩");
             }
 
             // SMI 끝부분의 BODY/SAMI 닫는 태그를 정리하고, 없으면 추가
