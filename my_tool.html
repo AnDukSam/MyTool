@@ -545,8 +545,11 @@
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white">
                         <h3 class="font-semibold text-gray-800 mb-3">② 추가 정리</h3>
-                        <p class="text-sm text-gray-400">추가할 정리 항목</p>
-                        <p class="text-sm text-gray-400 mt-2">체크리스트 준비 중...</p>
+                        <label class="flex items-start gap-2 text-sm text-gray-700">
+                            <input id="subtitle-fix-sync-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                            <span>SYNC 단위로 줄 정리</span>
+                        </label>
+                        <p class="text-xs text-gray-400 mt-2">BODY 안의 줄바꿈을 정리하고, 각 SYNC 시작 태그를 새 줄로 분리합니다.</p>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white">
                         <h3 class="font-semibold text-gray-800 mb-3">③ 추가 정리</h3>
@@ -1099,6 +1102,20 @@
                     }
                     return normalized;
                 });
+            }
+
+            // BODY 안의 줄바꿈을 제거하고 각 SYNC 블록을 한 줄씩 분리
+            if (document.getElementById("subtitle-fix-sync-lines")?.checked) {
+                result = result.replace(/(<\s*body\b[^>]*>)([\s\S]*?)(<\s*\/body\s*>)/i,
+                    (match, bodyOpen, bodyContent, bodyClose) => {
+                        let normalizedBody = bodyContent
+                            // 자막 프로그램이 삽입한 줄바꿈과 줄 앞뒤 들여쓰기를 제거
+                            .replace(/[ \t]*(?:\r\n|\r|\n)[ \t]*/g, "")
+                            // 한 줄에 여러 SYNC가 붙어 있으면 각각 새 줄에서 시작
+                            .replace(/<\s*sync\b/gi, "\r\n<sync")
+                            .replace(/^\r\n/, "");
+                        return bodyOpen + "\r\n" + normalizedBody + "\r\n" + bodyClose;
+                    });
             }
 
             return result;
