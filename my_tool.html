@@ -1237,18 +1237,22 @@
                         const syncTags = [...bodyContent.matchAll(/<\s*sync\b[^>]*>/gi)];
                         if (syncTags.length < 2) return match;
 
-                        const prefix = bodyContent.slice(0, syncTags[0].index);
+                        const prefix = bodyContent.slice(0, syncTags[0].index).replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
                         const blocks = syncTags.map((syncMatch, index) => {
                             const start = syncMatch.index;
                             const end = index + 1 < syncTags.length ? syncTags[index + 1].index : bodyContent.length;
-                            const block = bodyContent.slice(start, end);
+                            // 각 SYNC 블록 경계의 줄바꿈만 제거해 정렬 후 빈 줄이 중복되지 않도록 처리
+                            const block = bodyContent.slice(start, end)
+                                .replace(/^(?:[ \t]*(?:\r\n|\r|\n))+/, "")
+                                .replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
                             const timeMatch = syncMatch[0].match(/\bstart\s*=\s*(?:"(\d+)"|'(\d+)'|(\d+))/i);
                             const time = timeMatch ? Number(timeMatch[1] ?? timeMatch[2] ?? timeMatch[3]) : Number.POSITIVE_INFINITY;
                             return { block, time, originalIndex: index };
                         });
 
                         blocks.sort((a, b) => (a.time - b.time) || (a.originalIndex - b.originalIndex));
-                        return bodyOpen + prefix + blocks.map(item => item.block).join("\r\n") + bodyClose;
+                        const sortedBody = blocks.map(item => item.block).join("\r\n");
+                        return bodyOpen + (prefix ? prefix + "\r\n" : "\r\n") + sortedBody + "\r\n" + bodyClose;
                     });
             }
 
