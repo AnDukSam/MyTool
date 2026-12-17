@@ -535,7 +535,7 @@
                             </label>
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-space-entity" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>&amp;#x20;을 공백으로 변경</span>
+                                <span>&amp;nbsp;을 공백으로 변경 (자막 종료 표시는 유지)</span>
                             </label>
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
@@ -1060,9 +1060,19 @@
                 result = result.replace(/\.{3,}/g, "…");
             }
 
-            // HTML 공백 엔티티를 실제 공백 문자로 변경
+            // &nbsp;를 일반 공백으로 바꾸되, SMI의 자막 종료 표시인 <p class=krcc>&nbsp;는 보존
             if (document.getElementById("subtitle-fix-space-entity")?.checked) {
-                result = result.replace(/&#x20;/gi, " ");
+                const preservedMarkers = [];
+                result = result.replace(/(<\\s*p\\b(?=[^>]*\\bclass\\s*=\\s*["']?krcc\\b)[^>]*>)(\\s*&nbsp;)(?=\\s*(?:<\\/p\\s*>|<\\s*sync\\b|$))/gi,
+                    (match) => {
+                        const token = "__SMI_NBSP_MARKER_" + preservedMarkers.length + "__";
+                        preservedMarkers.push(match);
+                        return token;
+                    });
+                result = result.replace(/&nbsp;/gi, " ");
+                preservedMarkers.forEach((marker, index) => {
+                    result = result.replace("__SMI_NBSP_MARKER_" + index + "__", marker);
+                });
             }
 
             // 태그명, 속성명, 속성값을 소문자로 변경하고 P 태그의 class는 krcc로 통일
