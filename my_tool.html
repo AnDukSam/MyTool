@@ -553,9 +553,33 @@
                         </div>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white">
-                        <h3 class="font-semibold text-gray-800 mb-3">② 추가 정리</h3>
-                        <p class="text-sm text-gray-400">추가할 정리 항목</p>
-                        <p class="text-sm text-gray-400 mt-2">체크리스트 준비 중...</p>
+                        <h3 class="font-semibold text-gray-800 mb-3">② 맞춤법 정리</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-exclamation" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>느낌표 여러 개 → 한 개</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-question" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>물음표 여러 개 → 한 개</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-dwaet" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>됬 → 됐</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-halkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>할께 → 할게</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-seol" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>설겆이 → 설거지</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-sunset" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>해질녘, 해질 녘, 해 질녘 → 해 질 녘</span>
+                            </label>
+                        </div>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white">
                         <h3 class="font-semibold text-gray-800 mb-3">③ 추가 정리</h3>
@@ -1144,6 +1168,26 @@
                     }
                     return normalized;
                 });
+            }
+
+            // 맞춤법 및 문장부호 정리
+            if (document.getElementById("subtitle-spelling-exclamation")?.checked) {
+                result = result.replace(/!{2,}/g, "!");
+            }
+            if (document.getElementById("subtitle-spelling-question")?.checked) {
+                result = result.replace(/\?{2,}/g, "?");
+            }
+            if (document.getElementById("subtitle-spelling-dwaet")?.checked) {
+                result = result.replace(/됬/g, "됐");
+            }
+            if (document.getElementById("subtitle-spelling-halkke")?.checked) {
+                result = result.replace(/할께/g, "할게");
+            }
+            if (document.getElementById("subtitle-spelling-seol")?.checked) {
+                result = result.replace(/설겆이/g, "설거지");
+            }
+            if (document.getElementById("subtitle-spelling-sunset")?.checked) {
+                result = result.replace(/해\s*질\s*녘/g, "해 질 녘");
             }
 
             // SMI 끝부분의 BODY/SAMI 닫는 태그를 정리하고, 없으면 추가
