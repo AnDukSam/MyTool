@@ -516,14 +516,24 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
                     <div class="border border-gray-200 rounded-xl p-4 bg-white">
                         <h3 class="font-semibold text-gray-800 mb-3">① 기본 정리</h3>
-                        <label class="flex items-start gap-2 text-sm text-gray-700 mb-3">
-                            <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-green-600 shrink-0">
-                            <span>🟩 태그와 속성 이름을 소문자로</span>
-                        </label>
-                        <label class="flex items-start gap-2 text-sm text-gray-700">
-                            <input id="subtitle-fix-spaces" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-green-600 shrink-0">
-                            <span>✅ 연속된 띄어쓰기는 한 번만, 줄 앞뒤 공백 제거</span>
-                        </label>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-header" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>표준 헤더 적용</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>태그, 속성 소문자로</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-multiple-spaces" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>띄어쓰기 한 번만</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-line-trim" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>줄 앞뒤 공백 제거</span>
+                            </label>
+                        </div>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white">
                         <h3 class="font-semibold text-gray-800 mb-3">② 추가 정리</h3>
@@ -1001,22 +1011,55 @@
             return "알 수 없는 형식";
         }
 
+        const STANDARD_SMI_HEADER = [
+            "<sami>",
+            "<head>",
+            "<title></title>",
+            '<style type="text/css">',
+            "<!--",
+            "p { font-family: Arial; font-weight: normal; color: #ffffff; background-color: #000000; text-align: center; }",
+            ".krcc { name: Korean; lang: ko-KR; SAMIType: CC; }",
+            "-->",
+            "</style>",
+            "</head>",
+            "<body>",
+            ""
+        ].join("\\r\\n");
+
         function normalizeSubtitleText(text) {
             let result = text;
+
+            // 표준 헤더: 첫 번째 <sync start= 이전의 기존 헤더를 표준 헤더로 교체
+            if (document.getElementById("subtitle-fix-header")?.checked) {
+                const syncMatch = result.match(/<\\s*sync\\s+start\\s*=/i);
+                if (syncMatch && syncMatch.index !== undefined) {
+                    result = STANDARD_SMI_HEADER + result.slice(syncMatch.index);
+                }
+            }
+
+            // 태그 이름과 속성 이름을 소문자로 변환
             if (document.getElementById("subtitle-fix-tags")?.checked) {
-                result = result.replace(/<[^<>\r\n]+>/g, tag => {
+                result = result.replace(/<[^<>\\r\\n]+>/g, tag => {
                     return tag
-                        .replace(/^(<\s*\/?\s*)([a-z][a-z0-9:-]*)/i, (match, opening, name) => opening + name.toLowerCase())
-                        .replace(/(\s+[a-z_:][a-z0-9:_.-]*)(?=\s*=)/gi, attribute => attribute.toLowerCase());
+                        .replace(/^(<\\s*\\/?\\s*)([a-z][a-z0-9:-]*)/i, (match, opening, name) => opening + name.toLowerCase())
+                        .replace(/(\\s+[a-z_:][a-z0-9:_.-]*)(?=\\s*=)/gi, attribute => attribute.toLowerCase());
                 });
             }
-            if (document.getElementById("subtitle-fix-spaces")?.checked) {
-                result = result.split(/\r\n|\n|\r/).map(line => line.replace(/[ \t]{2,}/g, " ").trim()).join("\r\n");
+
+            // 연속된 일반 공백/탭을 한 칸으로 축소
+            if (document.getElementById("subtitle-fix-multiple-spaces")?.checked) {
+                result = result.replace(/[ \\t]{2,}/g, " ");
             }
+
+            // 각 줄의 맨 앞과 맨 뒤 공백/탭 제거
+            if (document.getElementById("subtitle-fix-line-trim")?.checked) {
+                result = result.split(/\\r\\n|\\n|\\r/).map(line => line.replace(/^[ \\t]+|[ \\t]+$/g, "")).join("\\r\\n");
+            }
+
             return result;
         }
 
-        function updateSubtitleResult() {
+                function updateSubtitleResult() {
             const source = document.getElementById("subtitle-source");
             const result = document.getElementById("subtitle-result");
             if (!source || !result) return;
