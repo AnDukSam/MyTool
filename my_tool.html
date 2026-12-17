@@ -69,6 +69,10 @@
                 overflow: visible !important;
             }
 
+            #subtitle-editor .grid.md\\:grid-cols-3 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
             /* 자막 편집 영역도 모바일에서는 위아래로 배치 */
             #subtitle-container {
                 display: flex !important;
@@ -495,40 +499,52 @@
             <section id="subtitle-editor" class="tool-content flex-1 flex flex-col h-full hidden">
                 <div class="mb-6">
                     <h2 class="text-xl font-bold text-gray-800 mb-1">자막 정리</h2>
-                    <p class="text-sm text-gray-500">SMI 및 SRT 자막 내용을 편집하고 수정하기 위한 작업 공간입니다.</p>
+                    <p class="text-sm text-gray-500">자막 파일의 실제 내용을 확인해 SMI 형식을 우선으로 정리합니다. 파일 확장자가 아닌 내부 내용을 기준으로 처리합니다.</p>
                 </div>
 
-                <div class="bg-slate-800 text-white p-4 rounded-xl shadow-xs mb-4 flex flex-col gap-3">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="text-sm font-medium">자막 편집 도구</div>
-                        <div class="flex flex-wrap items-center gap-4 text-sm">
-                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="subtitle-format" value="smi" checked>
-                                <span>SMI</span>
-                            </label>
-                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="subtitle-format" value="srt">
-                                <span>SRT</span>
-                            </label>
-                        </div>
-                    </div>
+                <div id="subtitle-dropzone" class="bg-slate-800 text-white p-4 rounded-xl shadow-xs mb-4 flex flex-col gap-3 transition">
+                    <div class="text-sm font-medium">자막 편집 도구</div>
                     <div class="flex flex-wrap gap-2">
-                        <input type="file" id="subtitle-file-input" accept=".smi,.srt,text/plain" class="hidden" onchange="loadSubtitleFile(event)">
+                        <input type="file" id="subtitle-file-input" accept=".smi,.srt,.txt,text/plain" class="hidden" onchange="loadSubtitleFile(event)">
                         <button type="button" onclick="document.getElementById('subtitle-file-input').click()" class="flex-1 min-w-[120px] px-4 py-2 btn-primary text-white text-sm rounded-lg hover:opacity-90">파일 열기</button>
                         <button type="button" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg opacity-70 cursor-not-allowed" disabled>수정 내용 적용</button>
                         <button type="button" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg opacity-70 cursor-not-allowed" disabled>파일 저장</button>
                     </div>
-                    <p id="subtitle-file-status" class="text-xs text-slate-300">.smi 또는 .srt 파일을 불러올 수 있습니다.</p>
+                    <p id="subtitle-file-status" class="text-xs text-slate-300">파일을 이 영역에 끌어다 놓거나 '파일 열기'를 눌러주세요. 내용으로 형식을 판별합니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <h3 class="font-semibold text-gray-800 mb-3">① 기본 정리</h3>
+                        <label class="flex items-start gap-2 text-sm text-gray-700 mb-3">
+                            <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-green-600 shrink-0">
+                            <span>🟩 태그와 속성 이름을 소문자로</span>
+                        </label>
+                        <label class="flex items-start gap-2 text-sm text-gray-700">
+                            <input id="subtitle-fix-spaces" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-green-600 shrink-0">
+                            <span>✅ 연속된 띄어쓰기는 한 번만, 줄 앞뒤 공백 제거</span>
+                        </label>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <h3 class="font-semibold text-gray-800 mb-3">② 추가 정리</h3>
+                        <p class="text-sm text-gray-400">추가할 정리 항목</p>
+                        <p class="text-sm text-gray-400 mt-2">체크리스트 준비 중...</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                        <h3 class="font-semibold text-gray-800 mb-3">③ 추가 정리</h3>
+                        <p class="text-sm text-gray-400">추가할 정리 항목</p>
+                        <p class="text-sm text-gray-400 mt-2">체크리스트 준비 중...</p>
+                    </div>
                 </div>
 
                 <div id="subtitle-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 pb-2" style="min-height: 400px;">
                     <div class="flex flex-col min-h-[300px]">
                         <label for="subtitle-source" class="block text-sm font-semibold text-gray-700 mb-2">원본 자막</label>
-                        <textarea id="subtitle-source" placeholder="SMI 또는 SRT 자막 내용을 여기에 붙여넣으세요..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-y outline-none"></textarea>
+                        <textarea id="subtitle-source" placeholder="SMI 자막 내용을 여기에 붙여넣으세요..." oninput="updateSubtitleResult()" class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-y outline-none"></textarea>
                     </div>
                     <div class="flex flex-col min-h-[300px]">
-                        <label for="subtitle-result" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과</label>
-                        <textarea id="subtitle-result" placeholder="수정된 자막 내용이 여기에 표시됩니다..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl bg-gray-100 resize-y outline-none" readonly></textarea>
+                        <label for="subtitle-result" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과</label>
+                        <textarea id="subtitle-result" placeholder="기본 정리가 적용된 자막이 여기에 표시됩니다..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl bg-gray-100 resize-y outline-none" readonly></textarea>
                     </div>
                 </div>
             </section>
@@ -728,6 +744,10 @@
             targetEl.classList.add('flex');
             if(toolId === 'color-picker') {
                 ensureColorTableRendered();
+            }
+            if(toolId === 'subtitle-editor') {
+                initSubtitleDropzone();
+                updateSubtitleResult();
             }
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -974,24 +994,41 @@
             return `${y}년 ${m}월 ${day}일 ${ampm} ${h12}시 ${min}분`;
         }
 
-        // [자막 정리] SMI/SRT 파일 불러오기
-        async function loadSubtitleFile(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
+        // [자막 정리] 파일 내용 기반 형식 판별 및 기본 정리
+        function detectSubtitleFormat(text) {
+            if (/<\\s*sami(?:\\s|>)/i.test(text) || /<\\s*sync\\s+start\\s*=/i.test(text)) return "SMI";
+            if (/^\\s*\\d+\\s*\\r?\\n\\d{2}:\\d{2}:\\d{2}[,.]\\d{3}\\s*-->\\s*\\d{2}:\\d{2}:\\d{2}[,.]\\d{3}/m.test(text)) return "SRT";
+            return "알 수 없는 형식";
+        }
 
-            const extension = file.name.split(".").pop().toLowerCase();
-            if (!["smi", "srt"].includes(extension)) {
-                alert("SMI 또는 SRT 파일만 불러올 수 있습니다.");
-                event.target.value = "";
-                return;
+        function normalizeSubtitleText(text) {
+            let result = text;
+            if (document.getElementById("subtitle-fix-tags")?.checked) {
+                result = result.replace(/<[^<>\\r\\n]+>/g, tag => {
+                    return tag
+                        .replace(/^(<\\s*\\/?\\s*)([a-z][a-z0-9:-]*)/i, (match, opening, name) => opening + name.toLowerCase())
+                        .replace(/(\\s+[a-z_:][a-z0-9:_.-]*)(?=\\s*=)/gi, attribute => attribute.toLowerCase());
+                });
             }
+            if (document.getElementById("subtitle-fix-spaces")?.checked) {
+                result = result.split(/\\r\\n|\\n|\\r/).map(line => line.replace(/[ \\t]{2,}/g, " ").trim()).join("\\r\\n");
+            }
+            return result;
+        }
 
+        function updateSubtitleResult() {
+            const source = document.getElementById("subtitle-source");
+            const result = document.getElementById("subtitle-result");
+            if (!source || !result) return;
+            result.value = normalizeSubtitleText(source.value);
+        }
+
+        async function readSubtitleFile(file) {
+            if (!file) return;
             try {
                 const buffer = await file.arrayBuffer();
                 let text = new TextDecoder("utf-8").decode(buffer);
-
-                // UTF-8이 아닌 오래된 한글 자막 파일은 EUC-KR(Windows-949)로 다시 읽기
-                if (text.includes("\uFFFD")) {
+                if (text.includes("\\uFFFD")) {
                     try {
                         text = new TextDecoder("euc-kr").decode(buffer);
                     } catch (encodingError) {
@@ -999,21 +1036,48 @@
                     }
                 }
 
+                const format = detectSubtitleFormat(text);
                 document.getElementById("subtitle-source").value = text;
-                document.querySelectorAll('input[name="subtitle-format"]').forEach(radio => {
-                    radio.checked = radio.value === extension;
-                });
+                updateSubtitleResult();
 
                 const status = document.getElementById("subtitle-file-status");
-                if (status) status.textContent = `${file.name} 불러오기 완료 · ${text.length.toLocaleString()}자`;
+                if (status) {
+                    status.textContent = `${file.name} 불러오기 완료 · 내용 판별: ${format} · ${text.length.toLocaleString()}자`;
+                }
             } catch (error) {
                 console.error("Subtitle file load failed:", error);
                 const status = document.getElementById("subtitle-file-status");
                 if (status) status.textContent = "파일을 읽지 못했습니다. 파일 형식과 인코딩을 확인해주세요.";
             }
+        }
 
-            // 같은 파일을 다시 선택해도 change 이벤트가 발생하도록 초기화
+        async function loadSubtitleFile(event) {
+            const file = event.target.files?.[0];
+            await readSubtitleFile(file);
             event.target.value = "";
+        }
+
+        // 드래그 앤 드롭: 파일 확장자가 아니라 내부 내용으로 자막 형식 판별
+        function initSubtitleDropzone() {
+            const zone = document.getElementById("subtitle-dropzone");
+            if (!zone || zone.dataset.dropReady) return;
+            zone.dataset.dropReady = "true";
+
+            zone.addEventListener("dragover", event => {
+                event.preventDefault();
+                zone.classList.add("ring-2", "ring-blue-400", "bg-slate-700");
+            });
+            zone.addEventListener("dragleave", event => {
+                if (!zone.contains(event.relatedTarget)) {
+                    zone.classList.remove("ring-2", "ring-blue-400", "bg-slate-700");
+                }
+            });
+            zone.addEventListener("drop", async event => {
+                event.preventDefault();
+                zone.classList.remove("ring-2", "ring-blue-400", "bg-slate-700");
+                const file = event.dataTransfer?.files?.[0];
+                if (file) await readSubtitleFile(file);
+            });
         }
 
         // [색상선택기] CSS 표준 색상 이름 및 HEX 코드 목록
