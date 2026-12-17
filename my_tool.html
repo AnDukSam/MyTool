@@ -575,6 +575,10 @@
                                 <input id="subtitle-punctuation-comma" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>콤마 앞 공백 제거 및 뒤 공백 정리</span>
                             </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-punctuation-tilde" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>물결표시(~) 모두 삭제</span>
+                            </label>
                         </div>
                     </div>                    <div class="border border-gray-200 rounded-xl p-4 bg-white">
                         <h3 class="font-semibold text-gray-800 mb-3">3. 맞춤법 정리</h3>
@@ -606,6 +610,70 @@
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-sunset" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>해질녘, 해질 녘, 해 질녘 → 해 질 녘</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-halkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>할꺼 → 할거</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-galkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>갈꺼 → 갈거</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-doelkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>될꺼 → 될거</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-doelkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>될께 → 될게</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-julkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>줄께 → 줄게</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-raguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>라구요 → 라고요</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-doeguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>되구요 → 되고요</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-geoguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>거구요 → 거고요</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-myeochil" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>몇일, 몇 일 → 며칠</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-dahaeng" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>다행이도 → 다행히도</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-daetga" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>댓가 → 대가</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-chojeom" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>촛점 → 초점</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-gaetsu" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>갯수 → 개수</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-dwaeyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>되요 → 돼요</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-hangeoya" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>한거야 → 한 거야</span>
+                            </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-ande" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>안돼 → 안 돼</span>
                             </label>
                         </div>
                     </div>
@@ -1212,6 +1280,10 @@
             if (document.getElementById("subtitle-punctuation-comma")?.checked) {
                 result = result.replace(/\s*,\s*/g, ", ");
             }
+            if (document.getElementById("subtitle-punctuation-tilde")?.checked) {
+                result = result.replace(/~/g, "");
+            }
+
 
             // 맞춤법 및 문장부호 정리
             if (document.getElementById("subtitle-spelling-exclamation")?.checked) {
@@ -1234,6 +1306,54 @@
             }
             if (document.getElementById("subtitle-spelling-sunset")?.checked) {
                 result = result.replace(/해\s*질\s*녘/g, "해 질 녘");
+            }
+            if (document.getElementById("subtitle-spelling-halkkeo")?.checked) {
+                result = result.replace(/할꺼/g, "할거");
+            }
+            if (document.getElementById("subtitle-spelling-galkkeo")?.checked) {
+                result = result.replace(/갈꺼/g, "갈거");
+            }
+            if (document.getElementById("subtitle-spelling-doelkkeo")?.checked) {
+                result = result.replace(/될꺼/g, "될거");
+            }
+            if (document.getElementById("subtitle-spelling-doelkke")?.checked) {
+                result = result.replace(/될께/g, "될게");
+            }
+            if (document.getElementById("subtitle-spelling-julkke")?.checked) {
+                result = result.replace(/줄께/g, "줄게");
+            }
+            if (document.getElementById("subtitle-spelling-raguyo")?.checked) {
+                result = result.replace(/라구요/g, "라고요");
+            }
+            if (document.getElementById("subtitle-spelling-doeguyo")?.checked) {
+                result = result.replace(/되구요/g, "되고요");
+            }
+            if (document.getElementById("subtitle-spelling-geoguyo")?.checked) {
+                result = result.replace(/거구요/g, "거고요");
+            }
+            if (document.getElementById("subtitle-spelling-myeochil")?.checked) {
+                result = result.replace(/몇\s*일/g, "며칠");
+            }
+            if (document.getElementById("subtitle-spelling-dahaeng")?.checked) {
+                result = result.replace(/다행이도/g, "다행히도");
+            }
+            if (document.getElementById("subtitle-spelling-daetga")?.checked) {
+                result = result.replace(/댓가/g, "대가");
+            }
+            if (document.getElementById("subtitle-spelling-chojeom")?.checked) {
+                result = result.replace(/촛점/g, "초점");
+            }
+            if (document.getElementById("subtitle-spelling-gaetsu")?.checked) {
+                result = result.replace(/갯수/g, "개수");
+            }
+            if (document.getElementById("subtitle-spelling-dwaeyo")?.checked) {
+                result = result.replace(/되요/g, "돼요");
+            }
+            if (document.getElementById("subtitle-spelling-hangeoya")?.checked) {
+                result = result.replace(/한거야/g, "한 거야");
+            }
+            if (document.getElementById("subtitle-spelling-ande")?.checked) {
+                result = result.replace(/안돼/g, "안 돼");
             }
 
             // SMI 끝부분의 BODY/SAMI 닫는 태그를 정리하고, 없으면 추가
