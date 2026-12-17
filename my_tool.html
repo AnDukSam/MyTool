@@ -1305,11 +1305,13 @@
                         if (!syncTags.length) return match;
 
                         const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
-                        const prefix = bodyContent.slice(0, syncTags[0].index);
+                        const prefix = bodyContent.slice(0, syncTags[0].index).replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
                         const blocks = syncTags.map((syncMatch, index) => {
                             const start = syncMatch.index;
                             const end = index + 1 < syncTags.length ? syncTags[index + 1].index : bodyContent.length;
-                            let block = bodyContent.slice(start, end);
+                            let block = bodyContent.slice(start, end)
+                                .replace(/^(?:[ \t]*(?:\r\n|\r|\n))+/, "")
+                                .replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
                             const openTags = [];
 
                             block = block.replace(/<\s*(\/?)\s*([a-z][a-z0-9:-]*)\b[^>]*>/gi, (tag, closing, rawName) => {
@@ -1328,13 +1330,14 @@
                             });
 
                             if (openTags.length) {
-                                block = block.replace(/[ \t]*(?:\r\n|\r|\n)*[ \t]*$/, "") +
+                                block = block.replace(/[ \t]*$/, "") +
                                     openTags.reverse().map(name => "</" + name + ">").join("");
                             }
                             return block;
                         });
 
-                        return bodyOpen + prefix + blocks.join("") + bodyClose;
+                        const normalizedPrefix = prefix ? prefix + "\r\n" : "\r\n";
+                        return bodyOpen + normalizedPrefix + blocks.join("\r\n") + "\r\n" + bodyClose;
                     });
             }
 
