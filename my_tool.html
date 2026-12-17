@@ -537,6 +537,10 @@
                             <input id="subtitle-fix-sync-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                             <span>SYNC 단위로 줄 정리</span>
                         </label>
+                        <label class="flex items-start gap-2 text-sm text-gray-700">
+                            <input id="subtitle-fix-sync-sort" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                            <span>SYNC 시작 시간순으로 정렬</span>
+                        </label>
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-space-entity" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>&amp;nbsp;을 공백으로 변경 (자막 종료 표시는 유지)</span>
@@ -1223,6 +1227,28 @@
                             .replace(/<\s*sync\b/gi, "\r\n<sync")
                             .replace(/^\r\n/, "");
                         return bodyOpen + "\r\n" + normalizedBody + "\r\n" + bodyClose;
+                    });
+            }
+
+            // SYNC 블록을 start 값(밀리초) 기준 오름차순으로 정렬
+            if (document.getElementById("subtitle-fix-sync-sort")?.checked) {
+                result = result.replace(/(<\s*body\b[^>]*>)([\s\S]*?)(<\s*\/body\s*>)/i,
+                    (match, bodyOpen, bodyContent, bodyClose) => {
+                        const syncTags = [...bodyContent.matchAll(/<\s*sync\b[^>]*>/gi)];
+                        if (syncTags.length < 2) return match;
+
+                        const prefix = bodyContent.slice(0, syncTags[0].index);
+                        const blocks = syncTags.map((syncMatch, index) => {
+                            const start = syncMatch.index;
+                            const end = index + 1 < syncTags.length ? syncTags[index + 1].index : bodyContent.length;
+                            const block = bodyContent.slice(start, end);
+                            const timeMatch = syncMatch[0].match(/\bstart\s*=\s*(?:"(\d+)"|'(\d+)'|(\d+))/i);
+                            const time = timeMatch ? Number(timeMatch[1] ?? timeMatch[2] ?? timeMatch[3]) : Number.POSITIVE_INFINITY;
+                            return { block, time, originalIndex: index };
+                        });
+
+                        blocks.sort((a, b) => (a.time - b.time) || (a.originalIndex - b.originalIndex));
+                        return bodyOpen + prefix + blocks.map(item => item.block).join("\r\n") + bodyClose;
                     });
             }
 
