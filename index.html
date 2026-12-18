@@ -695,6 +695,10 @@
                                 <input id="subtitle-spelling-ending" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>앤딩 → 엔딩</span>
                             </label>
+                            <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-geoyeyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>거에요 → 거예요</span>
+                            </label>
                         </div>
                     </div>
                 </div>
@@ -1315,7 +1319,9 @@
                         if (ignoredTags.has(name) || voidTags.has(name)) return tag;
                         if (closing) {
                             const found = openTags.lastIndexOf(name);
-                            if (found !== -1) openTags.splice(found);
+                            // 대응하는 여는 태그가 없는 단독 닫는 태그는 제거
+                            if (found === -1) return "";
+                            openTags.splice(found);
                         } else if (!/\/\s*>$/.test(tag)) {
                             openTags.push(name);
                         }
@@ -1518,6 +1524,9 @@
             }
             if (document.getElementById("subtitle-spelling-ending")?.checked) {
                 result = result.replace(/앤딩/g, "엔딩");
+            }
+            if (document.getElementById("subtitle-spelling-geoyeyo")?.checked) {
+                result = result.replace(/거에요/g, "거예요");
             }
 
             // SMI 파일에만 BODY/SAMI 닫는 태그를 정리하고 추가
