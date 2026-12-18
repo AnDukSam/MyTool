@@ -521,18 +521,6 @@
                                 <input id="subtitle-fix-header" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>표준 헤더 적용</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-multiple-spaces" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>띄어쓰기 한 번만</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-line-trim" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>줄 앞뒤 공백 제거</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-empty-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>불필요한 공백 줄 삭제</span>
-                            </label>
                         <label class="flex items-start gap-2 text-sm text-gray-700">
                             <input id="subtitle-fix-sync-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                             <span>SYNC 단위로 줄 정리</span>
@@ -548,10 +536,6 @@
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-space-entity" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>&amp;nbsp;을 공백으로 변경 (자막 종료 표시는 유지)</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-ellipsis" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>점 세 개(...)를 말줄임표(…)로 변경</span>
                             </label>
 
                             <label class="flex items-start gap-2 text-sm text-gray-700">
@@ -575,14 +559,23 @@
                     <div class="border border-gray-200 rounded-xl p-4 bg-white flex flex-col h-[280px] min-h-0">
                         <h3 class="font-semibold text-gray-800 mb-3">2. 문장부호 정리</h3>
                         <div class="space-y-3 overflow-y-auto min-h-0 flex-1 pr-2">
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-exclamation" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>느낌표 여러 개 → 한 개</span>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-multiple-spaces" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>띄어쓰기 한 번만</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-question" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>물음표 여러 개 → 한 개</span>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-line-trim" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>줄 앞뒤 공백 제거</span>
                             </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-empty-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>불필요한 공백 줄 삭제</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-ellipsis" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>점 세 개(...)를 말줄임표(…)로 변경</span>
+                            </label>
+
                             <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-punctuation-brackets" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>괄호 안쪽 불필요한 공백 제거</span>
