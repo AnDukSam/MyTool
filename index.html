@@ -1159,7 +1159,7 @@
         // [자막 정리] 파일 내용 기반 형식 판별 및 기본 정리
         function detectSubtitleFormat(text) {
             if (/<\s*sami(?:\s|>)/i.test(text) || /<\s*sync\s+start\s*=/i.test(text)) return "SMI";
-            if (/^\s*\d+\s*\r?\n\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,.]\d{3}/m.test(text)) return "SRT";
+            if (/^\s*\d+\s*\r?\n\s*\d{2}:\d{2}:\d{2}\s*[,.]\s*\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}\s*[,.]\s*\d{3}/m.test(text)) return "SRT";
             return "알 수 없는 형식";
         }
 
@@ -1189,6 +1189,11 @@
                 if (syncMatch && syncMatch.index !== undefined) {
                     result = STANDARD_SMI_HEADER + result.slice(syncMatch.index);
                 }
+            }
+
+            // SRT 타임코드의 쉼표 주변 공백을 제거해 밀리초 표기를 표준화
+            if (format === "SRT") {
+                result = result.replace(/^(\s*\d{2}:\d{2}:\d{2})\s*,\s*(\d{3})(\s*-->\s*\d{2}:\d{2}:\d{2})\s*,\s*(\d{3})\s*$/gm, "$1,$2$3,$4");
             }
 
             // 각 줄의 맨 앞과 맨 뒤 공백/탭 제거
