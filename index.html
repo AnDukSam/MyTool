@@ -1299,48 +1299,54 @@
                     });
             }
 
-            // 각 SYNC 블록 안에서 P 태그를 제외한 미종료 태그를 닫음
+            // 자막 형식에 따라 SMI는 SYNC 블록별, SRT는 자막 항목별로 미종료 태그를 닫음
             if (document.getElementById("subtitle-fix-close-tags")?.checked) {
-                result = result.replace(/(<\s*body\b[^>]*>)([\s\S]*?)(<\s*\/\s*body\s*>)/i,
-                    (match, bodyOpen, bodyContent, bodyClose) => {
-                        const syncTags = [...bodyContent.matchAll(/<\s*sync\b[^>]*>/gi)];
-                        if (!syncTags.length) return match;
+                const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 
-                        const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
-                        const prefix = bodyContent.slice(0, syncTags[0].index).replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
-                        const blocks = syncTags.map((syncMatch, index) => {
-                            const start = syncMatch.index;
-                            const end = index + 1 < syncTags.length ? syncTags[index + 1].index : bodyContent.length;
-                            let block = bodyContent.slice(start, end)
-                                .replace(/^(?:[ \t]*(?:\r\n|\r|\n))+/, "")
-                                .replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
-                            const openTags = [];
-
-                            block = block.replace(/<\s*(\/?)\s*([a-z][a-z0-9:-]*)\b[^>]*>/gi, (tag, closing, rawName) => {
-                                const name = rawName.toLowerCase();
-
-                                // P 태그는 SMI에서 닫지 않는 관례이므로 처리 대상에서 제외
-                                if (name === "p" || name === "sync" || voidTags.has(name)) return tag;
-
-                                if (closing) {
-                                    const found = openTags.lastIndexOf(name);
-                                    if (found !== -1) openTags.splice(found);
-                                } else if (!/\/\s*>$/.test(tag)) {
-                                    openTags.push(name);
-                                }
-                                return tag;
-                            });
-
-                            if (openTags.length) {
-                                block = block.replace(/[ \t]*$/, "") +
-                                    openTags.reverse().map(name => "</" + name + ">").join("");
-                            }
-                            return block;
-                        });
-
-                        const normalizedPrefix = prefix ? prefix + "\r\n" : "\r\n";
-                        return bodyOpen + normalizedPrefix + blocks.join("\r\n") + "\r\n" + bodyClose;
+                const closeUnclosedTags = (block, ignoredTags = new Set()) => {
+                    const openTags = [];
+                    block = block.replace(/<\s*(\/?)\s*([a-z][a-z0-9:-]*)\b[^>]*>/gi, (tag, closing, rawName) => {
+                        const name = rawName.toLowerCase();
+                        if (ignoredTags.has(name) || voidTags.has(name)) return tag;
+                        if (closing) {
+                            const found = openTags.lastIndexOf(name);
+                            if (found !== -1) openTags.splice(found);
+                        } else if (!/\/\s*>$/.test(tag)) {
+                            openTags.push(name);
+                        }
+                        return tag;
                     });
+                    if (openTags.length) {
+                        block = block.replace(/[ \t]*$/, "") +
+                            openTags.reverse().map(name => "</" + name + ">").join("");
+                    }
+                    return block;
+                };
+
+                if (isSmi) {
+                    result = result.replace(/(<\s*body\b[^>]*>)([\s\S]*?)(<\s*\/\s*body\s*>)/i,
+                        (match, bodyOpen, bodyContent, bodyClose) => {
+                            const syncTags = [...bodyContent.matchAll(/<\s*sync\b[^>]*>/gi)];
+                            if (!syncTags.length) return match;
+                            const prefix = bodyContent.slice(0, syncTags[0].index).replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
+                            const blocks = syncTags.map((syncMatch, index) => {
+                                const start = syncMatch.index;
+                                const end = index + 1 < syncTags.length ? syncTags[index + 1].index : bodyContent.length;
+                                let block = bodyContent.slice(start, end)
+                                    .replace(/^(?:[ \t]*(?:\r\n|\r|\n))+/, "")
+                                    .replace(/(?:\r\n|\r|\n)+[ \t]*$/, "");
+                                return closeUnclosedTags(block, new Set(["p", "sync"]));
+                            });
+                            const normalizedPrefix = prefix ? prefix + "\r\n" : "\r\n";
+                            return bodyOpen + normalizedPrefix + blocks.join("\r\n") + "\r\n" + bodyClose;
+                        });
+                } else if (format === "SRT") {
+                    // 빈 줄로 구분된 각 SRT 자막 항목을 독립적으로 검사
+                    result = result.split(/(\r?\n[ \t]*\r?\n+)/).map(part => {
+                        if (!part.trim()) return part;
+                        return closeUnclosedTags(part);
+                    }).join("");
+                }
             }
 
             // FONT 태그에서 face/size 속성을 제거하고, 남은 속성이 없으면 FONT 태그 자체도 제거
