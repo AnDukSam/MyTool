@@ -1446,7 +1446,13 @@
                     .replace(/\{\s+([\s\S]*?)\s+\}/g, "{$1}");
             }
             if (document.getElementById("subtitle-punctuation-comma")?.checked) {
-                result = result.replace(/\s*,\s*/g, ", ");
+                // SRT 타임코드 행은 문장부호 정리에서 제외해 밀리초 쉼표 뒤에 공백이 생기지 않도록 함
+                result = result.split(/\r\n|\n|\r/).map(line => {
+                    if (/^\s*\d{2}:\d{2}:\d{2}\s*,\s*\d{3}\s*-->/.test(line)) {
+                        return line.replace(/(\d{2}:\d{2}:\d{2})\s*,\s*(\d{3})/g, "$1,$2");
+                    }
+                    return line.replace(/\s*,\s*/g, ", ");
+                }).join("\r\n");
             }
             if (document.getElementById("subtitle-punctuation-tilde")?.checked) {
                 result = result.replace(/~/g, "");
