@@ -517,64 +517,66 @@
                     <div class="border border-gray-200 rounded-xl p-4 bg-white flex flex-col h-[280px] min-h-0">
                         <h3 class="font-semibold text-gray-800 mb-3">1. 기본 정리</h3>
                         <div class="space-y-3 overflow-y-auto min-h-0 flex-1 pr-2">
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-header" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>표준 헤더 적용</span>
-                            </label>
-                        <label class="flex items-start gap-2 text-sm text-gray-700">
-                            <input id="subtitle-fix-sync-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                            <span>SYNC 단위로 줄 정리</span>
-                        </label>
-                        <label class="flex items-start gap-2 text-sm text-gray-700">
-                            <input id="subtitle-fix-sync-sort" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                            <span>SYNC 시작 시간순으로 정렬</span>
-                        </label>
-                        <label class="flex items-start gap-2 text-sm text-gray-700">
-                            <input id="subtitle-fix-sync-duplicates" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                            <span>중복된 SYNC 블록 삭제</span>
-                        </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-space-entity" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>&amp;nbsp;을 공백으로 변경 (자막 종료 표시는 유지)</span>
                             </label>
-
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                            <input id="subtitle-fix-sync-duplicates" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                            <span>중복된 SYNC 블록 삭제</span>
+                        </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>태그, 속성, 값을 소문자로</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-font-attrs" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>FONT 태그의 face, size 속성 제거</span>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-header" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>표준 헤더 적용</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-font-color" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>FONT 태그의 color 속성을 표준화</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-font-attrs" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>FONT 태그의 face, size 속성 제거</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-close-tags" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>P 태그 내부의 미종료 태그 자동 닫기</span>
                             </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                            <input id="subtitle-fix-sync-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                            <span>SYNC 단위로 줄 정리</span>
+                        </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                            <input id="subtitle-fix-sync-sort" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                            <span>SYNC 시작 시간순으로 정렬</span>
+                        </label>
                         </div>
                     </div>
                     <div class="border border-gray-200 rounded-xl p-4 bg-white flex flex-col h-[280px] min-h-0">
                         <h3 class="font-semibold text-gray-800 mb-3">2. 문장부호 정리</h3>
                         <div class="space-y-3 overflow-y-auto min-h-0 flex-1 pr-2">
 <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-punctuation-brackets" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>괄호 안쪽 불필요한 공백 제거</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-exclamation" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>느낌표 여러 개 → 한 개</span>
                             </label>
-<label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-question" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>물음표 여러 개 → 한 개</span>
-                            </label>
-
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-multiple-spaces" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>띄어쓰기 한 번만</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-fix-line-trim" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>줄 앞뒤 공백 제거</span>
+                                <input id="subtitle-punctuation-tilde" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>물결표시(~) 모두 삭제</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-question" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>물음표 여러 개 → 한 개</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-empty-lines" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
@@ -584,114 +586,113 @@
                                 <input id="subtitle-fix-ellipsis" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>점 세 개(...)를 말줄임표(…)로 변경</span>
                             </label>
-
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-punctuation-brackets" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>괄호 안쪽 불필요한 공백 제거</span>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-fix-line-trim" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>줄 앞뒤 공백 제거</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-punctuation-comma" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>콤마 앞 공백 제거 및 뒤 공백 정리</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-punctuation-tilde" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>물결표시(~) 모두 삭제</span>
                             </label>
                         </div>
                     </div>                    <div class="border border-gray-200 rounded-xl p-4 bg-white flex flex-col h-[280px] min-h-0">
                         <h3 class="font-semibold text-gray-800 mb-3">3. 맞춤법 정리</h3>
                         <div class="space-y-3 overflow-y-auto min-h-0 flex-1 pr-2">
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-dwaet" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>됬 → 됐</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-halkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>할께 → 할게</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-galkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>갈께 → 갈게</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-seol" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>설겆이 → 설거지</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-sunset" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>해질녘, 해질 녘, 해 질녘 → 해 질 녘</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-halkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>할꺼 → 할거</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-galkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>갈꺼 → 갈거</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-doelkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>될꺼 → 될거</span>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-galkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>갈께 → 갈게</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-doelkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>될께 → 될게</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-julkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>줄께 → 줄게</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-raguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>라구요 → 라고요</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-doeguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>되구요 → 되고요</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-geoguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>거구요 → 거고요</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-myeochil" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>몇일, 몇 일 → 며칠</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-dahaeng" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>다행이도 → 다행히도</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-daetga" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>댓가 → 대가</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-chojeom" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>촛점 → 초점</span>
-                            </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-gaetsu" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>갯수 → 개수</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-geoguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>거구요 → 거고요</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-geoyeyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>거에요 → 거예요</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-daguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>다구요 → 다고요</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-dahaeng" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>다행이도 → 다행히도</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-daetga" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>댓가 → 대가</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-doeguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>되구요 → 되고요</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-dwaeyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>되요 → 돼요</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-hangeoya" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>한거야 → 한 거야</span>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-doelkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>될꺼 → 될거</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-doelkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>될께 → 될게</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-dwaet" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>됬 → 됐</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-raguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>라구요 → 라고요</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-myeochil" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>몇일, 몇 일 → 며칠</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-seol" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>설겆이 → 설거지</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-ande" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>안돼 → 안 돼</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-ending" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>앤딩 → 엔딩</span>
                             </label>
-                            <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-geoyeyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>거에요 → 거예요</span>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-julkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>줄께 → 줄게</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-chojeom" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>촛점 → 초점</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-hangeoya" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>한거야 → 한 거야</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-halkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>할꺼 → 할거</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-halkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>할께 → 할게</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-sunset" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>해질녘, 해질 녘, 해 질녘 → 해 질 녘</span>
                             </label>
                         </div>
                     </div>
@@ -1528,6 +1529,9 @@
             }
             if (document.getElementById("subtitle-spelling-geoyeyo")?.checked) {
                 result = result.replace(/거에요/g, "거예요");
+            }
+            if (document.getElementById("subtitle-spelling-daguyo")?.checked) {
+                result = result.replace(/다구요/g, "다고요");
             }
 
             // SMI 파일에만 BODY/SAMI 닫는 태그를 정리하고 추가
