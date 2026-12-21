@@ -1446,7 +1446,13 @@
                     if (/^\s*\d{2}:\d{2}:\d{2}\s*,\s*\d{3}\s*-->/.test(line)) {
                         return line.replace(/(\d{2}:\d{2}:\d{2})\s*,\s*(\d{3})/g, "$1,$2");
                     }
-                    return line.replace(/\s*,\s*/g, ", ");
+                    return line.replace(/\s*,\s*/g, (match, offset, source) => {
+                        const previousChar = source[offset - 1] || "";
+                        const nextChar = source[offset + match.length] || "";
+                        // 숫자 사이의 쉼표는 천 단위 구분자이므로 공백을 넣지 않음 (예: 1,400)
+                        if (/\d/.test(previousChar) && /\d/.test(nextChar)) return ",";
+                        return ", ";
+                    });
                 }).join("\r\n");
             }
             if (document.getElementById("subtitle-punctuation-tilde")?.checked) {
