@@ -1553,10 +1553,12 @@
                 const bodyOpenMatch = result.match(/<\s*body\b[^>]*>/i);
                 const syncMatch = result.match(/<\s*sync\s+start\s*=/i);
                 if (bodyOpenMatch) {
-                    const syncContent = syncMatch ? result.slice(syncMatch.index) : result.slice(bodyOpenMatch.index + bodyOpenMatch[0].length).replace(/^(?:[ \\t]*(?:\\r\\n|\\r|\\n))+/, "");
-                    result = STANDARD_SMI_HEADER + "\\r\\n" + syncContent;
+                    const syncContent = syncMatch
+                        ? result.slice(syncMatch.index).replace(/^(?:[ \t]*(?:\r\n|\r|\n))+/, "")
+                        : result.slice(bodyOpenMatch.index + bodyOpenMatch[0].length).replace(/^(?:[ \t]*(?:\r\n|\r|\n))+/, "");
+                    result = STANDARD_SMI_HEADER + "\r\n" + syncContent;
                 } else if (syncMatch) {
-                    result = STANDARD_SMI_HEADER + result.slice(syncMatch.index);
+                    result = STANDARD_SMI_HEADER + "\r\n" + result.slice(syncMatch.index);
                 }
             }
 
