@@ -1548,12 +1548,23 @@
                 result = result.replace(/다구요/g, "다고요");
             }
 
+            // 표준 헤더 옵션이 켜져 있으면 모든 정리 작업 후 헤더를 원문 그대로 다시 적용
+            // 이후 공백/괄호/색상 등의 정리 규칙이 표준 헤더의 CSS를 변경하지 못하게 함
+            if (isSmi && document.getElementById("subtitle-fix-header")?.checked) {
+                const bodyOpenMatch = result.match(/<\s*body\b[^>]*>/i);
+                const syncMatch = result.match(/<\s*sync\s+start\s*=/i);
+                if (bodyOpenMatch) {
+                    result = STANDARD_SMI_HEADER + result.slice(bodyOpenMatch.index + bodyOpenMatch[0].length);
+                } else if (syncMatch) {
+                    result = STANDARD_SMI_HEADER + result.slice(syncMatch.index);
+                }
+            }
+
             // SMI 파일에만 BODY/SAMI 닫는 태그를 정리하고 추가
             if (isSmi) {
                 result = result.replace(/(?:\r\n|\r|\n)*\s*<\/body\s*>\s*<\/sami\s*>(?:\r\n|\r|\n)*\s*$/i, "");
                 result = result.replace(/(?:\r\n|\r|\n)+\s*$/g, "");
-                result = result.replace(/\s*$/g, "") + "\r\n</body>\r\n</sami>";
-            } else {
+                result = result.replace(/\s*$/g, "") + "\r\n</body>\r\n</sami>";            } else {
                 // SRT 등 비-SMI 형식은 원래 구조를 유지하고 파일 끝의 공백만 정리
                 result = result.replace(/[ \t\r\n]+$/g, "");
             }
