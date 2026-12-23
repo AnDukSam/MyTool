@@ -707,7 +707,10 @@
                         <textarea id="subtitle-source" placeholder="자막 파일 내용을 여기에 붙여넣으세요..." oninput="updateSubtitleResult()" class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-y outline-none"></textarea>
                     </div>
                     <div class="flex flex-col min-h-[300px]">
-                        <label for="subtitle-result" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과 (글자 수: <span id="subtitle-result-count">0</span>)</label>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <label for="subtitle-result" class="text-sm font-semibold text-gray-700">수정 결과 (글자 수: <span id="subtitle-result-count">0</span>)</label>
+                            <button type="button" onclick="copySubtitleResult()" class="px-3 py-1.5 bg-blue-600 text-white text-xs font-medium rounded-lg hover:bg-blue-700 transition-colors">내용 복사</button>
+                        </div>
                         <textarea id="subtitle-result" placeholder="원본 자막을 수정한 내용이 여기에 표시됩니다..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl bg-gray-100 resize-y outline-none" readonly></textarea>
                     </div>
                 </div>
@@ -1600,6 +1603,30 @@
             if (!source || !result) return;
             result.value = normalizeSubtitleText(source.value);
             updateSubtitleCharacterCounts();
+        }
+
+        async function copySubtitleResult() {
+            const result = document.getElementById("subtitle-result");
+            const status = document.getElementById("subtitle-file-status");
+            if (!result || !result.value) {
+                if (status) status.textContent = "복사할 수정 결과가 없습니다.";
+                return;
+            }
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(result.value);
+                } else {
+                    result.focus();
+                    result.select();
+                    const copied = document.execCommand("copy");
+                    result.setSelectionRange(0, 0);
+                    if (!copied) throw new Error("복사 명령을 실행하지 못했습니다.");
+                }
+                if (status) status.textContent = "수정 결과를 클립보드에 복사했습니다.";
+            } catch (error) {
+                if (status) status.textContent = "복사에 실패했습니다. 브라우저의 클립보드 권한을 확인해주세요.";
+            }
         }
 
         function saveSubtitleFile() {
