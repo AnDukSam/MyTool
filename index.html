@@ -518,6 +518,10 @@
                         <h3 class="font-semibold text-gray-800 mb-3">1. 기본 정리</h3>
                         <div class="space-y-3 overflow-y-auto min-h-0 flex-1 pr-2">
 <label class="flex items-start gap-2 text-sm text-gray-700">
+    <input id="subtitle-fix-br-cleanup" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+    <span>&lt;br&gt; 태그 앞뒤의 공백, 쉼표, 마침표 제거</span>
+</label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-fix-space-entity" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>&amp;nbsp;을 공백으로 변경 (자막 종료 표시는 유지)</span>
                             </label>
@@ -1219,6 +1223,11 @@
                 preservedMarkers.forEach((marker, index) => {
                     result = result.replace("__SMI_NBSP_MARKER_" + index + "__", marker);
                 });
+            }
+
+            // <br> 태그 앞뒤의 공백과 쉼표/마침표 제거
+            if (document.getElementById("subtitle-fix-br-cleanup")?.checked) {
+                result = result.replace(/\s*[,.]?\s*(<\s*br\b[^>]*>)\s*[,.]?\s*/gi, "$1");
             }
 
             // 연속된 일반 공백/탭을 한 칸으로 축소
