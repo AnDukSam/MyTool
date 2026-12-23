@@ -707,14 +707,7 @@
                         <textarea id="subtitle-source" placeholder="SMI 자막 내용을 여기에 붙여넣으세요..." oninput="updateSubtitleResult()" class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-y outline-none"></textarea>
                     </div>
                     <div class="flex flex-col min-h-[300px]">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <label for="subtitle-result" class="text-sm font-semibold text-gray-700">수정 결과 (글자 수: <span id="subtitle-result-count">0</span>)</label>
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" id="subtitle-prev-change" onclick="navigateSubtitleChange(-1)" class="px-2.5 py-1 text-xs border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed" disabled>이전 부분</button>
-                                <span id="subtitle-change-position" class="text-xs text-gray-500 min-w-[52px] text-center">변경 없음</span>
-                                <button type="button" id="subtitle-next-change" onclick="navigateSubtitleChange(1)" class="px-2.5 py-1 text-xs border border-gray-300 rounded-md bg-white hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed" disabled>다음 부분</button>
-                            </div>
-                        </div>
+                        <label for="subtitle-result" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과 (글자 수: <span id="subtitle-result-count">0</span>)</label>
                         <textarea id="subtitle-result" placeholder="기본 정리가 적용된 자막이 여기에 표시됩니다..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl bg-gray-100 resize-y outline-none" readonly></textarea>
                     </div>
                 </div>
@@ -1570,99 +1563,6 @@
 
                 let subtitleCurrentFileName = "";
 
-        let subtitleChangeRanges = [];
-        let subtitleActiveChangeIndex = -1;
-
-        // 변경된 줄 구간을 찾아 결과창에서 차례대로 선택해 보여줌.
-        // 양쪽에 동일하게 존재하는 고유 줄을 기준점으로 사용해 긴 자막에서도 비교 부담을 줄임.
-        function findSubtitleChanges(sourceText, resultText) {
-            const splitLines = text => {
-                const lines = [];
-                const regex = /[^\\r\\n]*(?:\\r\\n|\\r|\\n|$)/g;
-                let match;
-                while ((match = regex.exec(text)) !== null) {
-                    if (!match[0]) break;
-                    const full = match[0];
-                    const content = full.replace(/(?:\\r\\n|\\r|\\n)$/, "");
-                    lines.push({ text: content, start: match.index, end: match.index + full.length });
-                    if (regex.lastIndex >= text.length) break;
-                }
-                return lines;
-            };
-
-            const sourceLines = splitLines(sourceText);
-            const resultLines = splitLines(resultText);
-            const sourceCounts = new Map();
-            const resultCounts = new Map();
-            sourceLines.forEach((line, index) => {
-                const item = sourceCounts.get(line.text) || { count: 0, index };
-                item.count++;
-                sourceCounts.set(line.text, item);
-            });
-            resultLines.forEach((line, index) => {
-                const item = resultCounts.get(line.text) || { count: 0, index };
-                item.count++;
-                resultCounts.set(line.text, item);
-            });
-
-            const candidates = [];
-            sourceLines.forEach((line, sourceIndex) => {
-                const a = sourceCounts.get(line.text);
-                const b = resultCounts.get(line.text);
-                if (line.text && a?.count === 1 && b?.count === 1) {
-                    candidates.push({ sourceIndex, resultIndex: b.index });
-                }
-            });
-
-            // 결과 줄 순서를 기준으로 증가하는 기준점(LIS)을 추출
-            const tails = [];
-            const previous = new Array(candidates.length).fill(-1);
-            const tailCandidate = [];
-            candidates.forEach((candidate, index) => {
-                let low = 0, high = tails.length;
-                while (low < high) {
-                    const mid = (low + high) >> 1;
-                    if (tails[mid] < candidate.resultIndex) low = mid + 1;
-                    else high = mid;
-                }
-                tails[low] = candidate.resultIndex;
-                previous[index] = low > 0 ? tailCandidate[low - 1] : -1;
-                tailCandidate[low] = index;
-            });
-
-            const anchors = [];
-            if (tailCandidate.length) {
-                let index = tailCandidate[tailCandidate.length - 1];
-                while (index !== -1) {
-                    anchors.push(candidates[index]);
-                    index = previous[index];
-                }
-                anchors.reverse();
-            }
-
-            const ranges = [];
-            let sourceCursor = 0;
-            let resultCursor = 0;
-            const addChangedBlock = (sourceEnd, resultEnd) => {
-                const sourcePart = sourceLines.slice(sourceCursor, sourceEnd).map(line => line.text).join("\\n");
-                const resultPart = resultLines.slice(resultCursor, resultEnd).map(line => line.text).join("\\n");
-                if (sourcePart !== resultPart && resultCursor < resultEnd) {
-                    ranges.push({
-                        start: resultLines[resultCursor].start,
-                        end: resultLines[resultEnd - 1].end
-                    });
-                }
-            };
-
-            anchors.forEach(anchor => {
-                addChangedBlock(anchor.sourceIndex, anchor.resultIndex);
-                sourceCursor = anchor.sourceIndex + 1;
-                resultCursor = anchor.resultIndex + 1;
-            });
-            addChangedBlock(sourceLines.length, resultLines.length);
-            return ranges;
-        }
-
         function updateSubtitleCharacterCounts() {
             const source = document.getElementById("subtitle-source");
             const result = document.getElementById("subtitle-result");
@@ -1672,35 +1572,12 @@
             if (resultCount && result) resultCount.textContent = result.value.length.toLocaleString();
         }
 
-        function updateSubtitleChangeControls() {
-            const previous = document.getElementById("subtitle-prev-change");
-            const next = document.getElementById("subtitle-next-change");
-            const position = document.getElementById("subtitle-change-position");
-            const count = subtitleChangeRanges.length;
-            if (previous) previous.disabled = count === 0;
-            if (next) next.disabled = count === 0;
-            if (position) position.textContent = count ? (subtitleActiveChangeIndex + 1) + " / " + count : "변경 없음";
-        }
-
-        function navigateSubtitleChange(direction) {
-            const result = document.getElementById("subtitle-result");
-            if (!result || !subtitleChangeRanges.length) return;
-            subtitleActiveChangeIndex = (subtitleActiveChangeIndex + direction + subtitleChangeRanges.length) % subtitleChangeRanges.length;
-            const range = subtitleChangeRanges[subtitleActiveChangeIndex];
-            result.focus();
-            result.setSelectionRange(range.start, range.end);
-            updateSubtitleChangeControls();
-        }
-
         function updateSubtitleResult() {
             const source = document.getElementById("subtitle-source");
             const result = document.getElementById("subtitle-result");
             if (!source || !result) return;
             result.value = normalizeSubtitleText(source.value);
-            subtitleChangeRanges = findSubtitleChanges(source.value, result.value);
-            subtitleActiveChangeIndex = subtitleChangeRanges.length ? 0 : -1;
             updateSubtitleCharacterCounts();
-            updateSubtitleChangeControls();
         }
 
         function saveSubtitleFile() {
