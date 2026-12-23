@@ -507,8 +507,7 @@
                     <div class="flex flex-wrap gap-2">
                         <input type="file" id="subtitle-file-input" accept=".smi,.srt,.txt,text/plain" class="hidden" onchange="loadSubtitleFile(event)">
                         <button type="button" onclick="document.getElementById('subtitle-file-input').click()" class="flex-1 min-w-[120px] px-4 py-2 btn-primary text-white text-sm rounded-lg hover:opacity-90">파일 열기</button>
-                        <button type="button" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg opacity-70 cursor-not-allowed" disabled>수정 내용 적용</button>
-                        <button type="button" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg opacity-70 cursor-not-allowed" disabled>파일 저장</button>
+                        <button type="button" onclick="saveSubtitleFile()" class="flex-1 min-w-[120px] px-4 py-2 bg-slate-600 text-white text-sm rounded-lg hover:bg-slate-500">파일 저장</button>
                     </div>
                     <p id="subtitle-file-status" class="text-xs text-slate-300">파일을 이 영역에 끌어다 놓거나 '파일 열기'를 눌러주세요. 내용으로 형식을 판별합니다.</p>
                 </div>
@@ -704,11 +703,11 @@
 
                 <div id="subtitle-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 pb-2" style="min-height: 400px;">
                     <div class="flex flex-col min-h-[300px]">
-                        <label for="subtitle-source" class="block text-sm font-semibold text-gray-700 mb-2">원본 자막</label>
+                        <label for="subtitle-source" class="block text-sm font-semibold text-gray-700 mb-2">원본 자막 (글자 수: <span id="subtitle-source-count">0</span>)</label>
                         <textarea id="subtitle-source" placeholder="SMI 자막 내용을 여기에 붙여넣으세요..." oninput="updateSubtitleResult()" class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl focus:border-[#155DFC] bg-white resize-y outline-none"></textarea>
                     </div>
                     <div class="flex flex-col min-h-[300px]">
-                        <label for="subtitle-result" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과</label>
+                        <label for="subtitle-result" class="block text-sm font-semibold text-gray-700 mb-2">수정 결과 (글자 수: <span id="subtitle-result-count">0</span>)</label>
                         <textarea id="subtitle-result" placeholder="기본 정리가 적용된 자막이 여기에 표시됩니다..." class="w-full flex-1 min-h-[260px] p-4 font-mono text-sm border-2 border-gray-300 rounded-xl bg-gray-100 resize-y outline-none" readonly></textarea>
                     </div>
                 </div>
@@ -1562,11 +1561,45 @@
             return result;
         }
 
-                function updateSubtitleResult() {
+                let subtitleCurrentFileName = "";
+
+        function updateSubtitleCharacterCounts() {
+            const source = document.getElementById("subtitle-source");
+            const result = document.getElementById("subtitle-result");
+            const sourceCount = document.getElementById("subtitle-source-count");
+            const resultCount = document.getElementById("subtitle-result-count");
+            if (sourceCount && source) sourceCount.textContent = source.value.length.toLocaleString();
+            if (resultCount && result) resultCount.textContent = result.value.length.toLocaleString();
+        }
+
+        function updateSubtitleResult() {
             const source = document.getElementById("subtitle-source");
             const result = document.getElementById("subtitle-result");
             if (!source || !result) return;
             result.value = normalizeSubtitleText(source.value);
+            updateSubtitleCharacterCounts();
+        }
+
+        function saveSubtitleFile() {
+            const result = document.getElementById("subtitle-result");
+            if (!result || !subtitleCurrentFileName) {
+                const status = document.getElementById("subtitle-file-status");
+                if (status) status.textContent = "먼저 자막 파일을 열어주세요.";
+                return;
+            }
+
+            const blob = new Blob(["\\uFEFF", result.value], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = subtitleCurrentFileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+
+            const status = document.getElementById("subtitle-file-status");
+            if (status) status.textContent = subtitleCurrentFileName + " 저장 완료";
         }
 
         async function readSubtitleFile(file) {
@@ -1582,14 +1615,13 @@
                     }
                 }
 
-                const format = detectSubtitleFormat(text);
-                document.getElementById("subtitle-source").value = text;
+                subtitleCurrentFileName = file.name;
+                const source = document.getElementById("subtitle-source");
+                source.value = text;
                 updateSubtitleResult();
 
                 const status = document.getElementById("subtitle-file-status");
-                if (status) {
-                    status.textContent = file.name + " 불러오기 완료 · 내용 판별: " + format + " · " + text.length.toLocaleString() + "자";
-                }
+                if (status) status.textContent = file.name + " 불러오기 완료";
             } catch (error) {
                 console.error("Subtitle file load failed:", error);
                 const status = document.getElementById("subtitle-file-status");
