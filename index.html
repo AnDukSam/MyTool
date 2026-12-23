@@ -1176,8 +1176,7 @@
             "-->",
             "</style>",
             "</head>",
-            "<body>",
-            ""
+            "<body>"
         ].join("\r\n");
 
         function normalizeSubtitleText(text) {
@@ -1189,7 +1188,7 @@
             if (document.getElementById("subtitle-fix-header")?.checked) {
                 const syncMatch = result.match(/<\s*sync\s+start\s*=/i);
                 if (syncMatch && syncMatch.index !== undefined) {
-                    result = STANDARD_SMI_HEADER + result.slice(syncMatch.index);
+                    result = STANDARD_SMI_HEADER + "\r\n" + result.slice(syncMatch.index).replace(/^(?:[ \\t]*(?:\\r\\n|\\r|\\n))+/, "");
                 }
             }
 
@@ -1554,7 +1553,8 @@
                 const bodyOpenMatch = result.match(/<\s*body\b[^>]*>/i);
                 const syncMatch = result.match(/<\s*sync\s+start\s*=/i);
                 if (bodyOpenMatch) {
-                    result = STANDARD_SMI_HEADER + result.slice(bodyOpenMatch.index + bodyOpenMatch[0].length);
+                    const syncContent = syncMatch ? result.slice(syncMatch.index) : result.slice(bodyOpenMatch.index + bodyOpenMatch[0].length).replace(/^(?:[ \\t]*(?:\\r\\n|\\r|\\n))+/, "");
+                    result = STANDARD_SMI_HEADER + "\\r\\n" + syncContent;
                 } else if (syncMatch) {
                     result = STANDARD_SMI_HEADER + result.slice(syncMatch.index);
                 }
