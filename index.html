@@ -1443,10 +1443,10 @@
 
             // 문장부호 정리
             if (document.getElementById("subtitle-punctuation-brackets")?.checked) {
+                // 일반 문장의 소괄호/대괄호 안쪽 공백만 정리하고, CSS 규칙의 중괄호는 보존
                 result = result
                     .replace(/\(\s+([\s\S]*?)\s+\)/g, "($1)")
-                    .replace(/\[\s+([\s\S]*?)\s+\]/g, "[$1]")
-                    .replace(/\{\s+([\s\S]*?)\s+\}/g, "{$1}");
+                    .replace(/\[\s+([\s\S]*?)\s+\]/g, "[$1]");
             }
             if (document.getElementById("subtitle-punctuation-comma")?.checked) {
                 // SRT 타임코드 행은 문장부호 정리에서 제외해 밀리초 쉼표 뒤에 공백이 생기지 않도록 함
