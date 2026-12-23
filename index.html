@@ -1227,8 +1227,12 @@
             }
 
             // <br> 태그 앞뒤의 공백과 쉼표/마침표 제거
+            // 단, 콜론 바로 뒤의 <br>은 예외로 두어 앞뒤 공백을 보존
             if (document.getElementById("subtitle-fix-br-cleanup")?.checked) {
-                result = result.replace(/\s*[,.]?\s*(<\s*br\b[^>]*>)\s*[,.]?\s*/gi, "$1");
+                result = result.replace(/\s*[,.]?\s*(<\s*br\b[^>]*>)\s*[,.]?\s*/gi, (match, brTag, offset, source) => {
+                    if (source.slice(0, offset).trimEnd().endsWith(":")) return match;
+                    return brTag;
+                });
             }
 
             // 연속된 일반 공백/탭을 한 칸으로 축소
