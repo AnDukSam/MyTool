@@ -614,10 +614,6 @@
                                 <span>갯수 → 개수</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-geoguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>거구요 → 거고요</span>
-                            </label>
-<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-geoyeyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>거에요 → 거예요</span>
                             </label>
@@ -1609,10 +1605,7 @@
             if (document.getElementById("subtitle-spelling-doeguyo")?.checked) {
                 result = result.replace(/되구요/g, "되고요");
             }
-            if (document.getElementById("subtitle-spelling-geoguyo")?.checked) {
-                result = result.replace(/거구요/g, "거고요");
-            }
-            if (document.getElementById("subtitle-spelling-myeochil")?.checked) {
+if (document.getElementById("subtitle-spelling-myeochil")?.checked) {
                 result = result.replace(/몇\s*일/g, "며칠");
             }
             if (document.getElementById("subtitle-spelling-dahaeng")?.checked) {
