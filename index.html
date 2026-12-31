@@ -574,6 +574,10 @@
                                 <span>띄어쓰기 한 번만</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-punctuation-end-space" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>느낌표·물음표 앞 공백 제거</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-punctuation-tilde" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>물결표시(~) 모두 삭제</span>
                             </label>
@@ -1552,6 +1556,14 @@
             }
 
             // 문장부호 정리
+            // 느낌표/물음표 앞의 가로 공백만 제거 (줄바꿈 및 태그 속성 보존)
+            if (document.getElementById("subtitle-punctuation-end-space")?.checked) {
+                result = result.split(/(<style\b[^>]*>[\s\S]*?<\/style\s*>|<!--[\s\S]*?-->|<[^>]*>)/gi)
+                    .map((part, index) => {
+                        if (index % 2) return part;
+                        return part.replace(/([^\s!?])[^\S\r\n]+([!?])/g, "$1$2");
+                    }).join("");
+            }
             if (document.getElementById("subtitle-punctuation-brackets")?.checked) {
                 // 일반 문장의 소괄호/대괄호 안쪽 공백만 정리하고, CSS 규칙의 중괄호는 보존
                 result = result
