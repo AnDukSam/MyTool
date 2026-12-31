@@ -722,6 +722,14 @@
                                 <span>없구요 → 없고요</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-meo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>구어체 '머' → '뭐' 교정</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-gu" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>구어체 어미 '구' → '고' 교정</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-spacing" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>자주 쓰는 띄어쓰기 교정 (할 수 있어, 할 때 등)</span>
                             </label>
@@ -1660,6 +1668,27 @@ if (document.getElementById("subtitle-spelling-myeochil")?.checked) {
                 } else if (syncMatch) {
                     result = STANDARD_SMI_HEADER + "\r\n" + result.slice(syncMatch.index);
                 }
+            }
+
+            // 구어체 교정: HTML 태그와 스타일 보호
+            if (document.getElementById("subtitle-spelling-meo")?.checked || document.getElementById("subtitle-spelling-gu")?.checked) {
+                result = result.split(/(<style\b[^>]*>[\s\S]*?<\/style\s*>|<!--[\s\S]*?-->)/gi).map((section, si) => {
+                    if (si % 2) return section;
+                    return section.split(/(<[^>]*>)/g).map((part, i) => {
+                        if (i % 2) return part;
+                        if (document.getElementById("subtitle-spelling-meo")?.checked) {
+                            part = part.replace(/(?<![가-힣])머(?=$|[\s.,!?…~])/g, "뭐")
+                                .replace(/(?<![가-힣])머(?!지않)(?=(?:야|예요|해|하|라|지|죠|냐|니|든|라도|가|를)[가-힣]*(?=$|[^가-힣]))/g, "뭐")
+                                .replace(/(?<![가-힣])먼(?=(?:데|가|지|일|소리|뜻)[가-힣]*(?=$|[^가-힣]))/g, "뭔");
+                        }
+                        if (document.getElementById("subtitle-spelling-gu")?.checked) {
+                            part = part.replace(/(라|다|냐|자|려)구(?=$|[^가-힣]|요(?=$|[^가-힣]))/g, "$1고")
+                                .replace(/(?<![가-힣])그러구(?=$|[^가-힣]|요(?=$|[^가-힣]))/g, "그러고")
+                                .replace(/(있|없|하|보|먹|싶|맞|아니|되|됐|했|왔|듣|말|가|않|았|었|셨|봤|겠|났)구(?=$|[^가-힣]|요(?=$|[^가-힣]))/g, "$1고");
+                        }
+                        return part;
+                    }).join("");
+                }).join("");
             }
 
             // 지정된 문자열만 치환하여 다른 어미나 명사를 보호
