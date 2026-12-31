@@ -603,7 +603,7 @@
                         <div class="space-y-3 overflow-y-auto min-h-0 flex-1 pr-2">
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-galkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>갈꺼 → 갈거</span>
+                                <span>갈꺼 → 갈 거</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-galkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
@@ -655,7 +655,7 @@
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-doelkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>될꺼 → 될거</span>
+                                <span>될꺼 → 될 거</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-doelkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
@@ -706,8 +706,8 @@
                                 <span>아니구요 → 아니고요</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
-                                <input id="subtitle-spelling-ande" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>안돼 → 안 돼</span>
+                                <input id="subtitle-spelling-ande" type="checkbox" onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>안돼 → 안 돼 (문맥 주의, 선택 적용)</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-anguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
@@ -716,6 +716,14 @@
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-atguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
                                 <span>았구요 → 았고요</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-eopguyo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>없구요 → 없고요</span>
+                            </label>
+<label class="flex items-start gap-2 text-sm text-gray-700">
+                                <input id="subtitle-spelling-spacing" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
+                                <span>자주 쓰는 띄어쓰기 교정 (할 수 있어, 할 때 등)</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-ending" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
@@ -771,7 +779,7 @@
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-halkkeo" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
-                                <span>할꺼 → 할거</span>
+                                <span>할꺼 → 할 거</span>
                             </label>
 <label class="flex items-start gap-2 text-sm text-gray-700">
                                 <input id="subtitle-spelling-halkke" type="checkbox" checked onchange="updateSubtitleResult()" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0">
@@ -1585,13 +1593,13 @@
                 result = result.replace(/해\s*질\s*녘/g, "해 질 녘");
             }
             if (document.getElementById("subtitle-spelling-halkkeo")?.checked) {
-                result = result.replace(/할꺼/g, "할거");
+                result = result.replace(/할꺼(?=$|[\s<.,!?…]|야|요|니|냐|지|다|라|고|면|란|라는|예요|죠|든)/g, "할 거");
             }
             if (document.getElementById("subtitle-spelling-galkkeo")?.checked) {
-                result = result.replace(/갈꺼/g, "갈거");
+                result = result.replace(/갈꺼(?=$|[\s<.,!?…]|야|요|니|냐|지|다|라|고|면|란|라는|예요|죠|든)/g, "갈 거");
             }
             if (document.getElementById("subtitle-spelling-doelkkeo")?.checked) {
-                result = result.replace(/될꺼/g, "될거");
+                result = result.replace(/될꺼(?=$|[\s<.,!?…]|야|요|니|냐|지|다|라|고|면|란|라는|예요|죠|든)/g, "될 거");
             }
             if (document.getElementById("subtitle-spelling-doelkke")?.checked) {
                 result = result.replace(/될께/g, "될게");
@@ -1723,6 +1731,23 @@ if (document.getElementById("subtitle-spelling-myeochil")?.checked) {
             }
             if (document.getElementById("subtitle-spelling-eojjeoryeogu")?.checked) {
                 result = result.replace(/어쩌려구/g, "어쩌려고");
+            }
+
+            if (document.getElementById("subtitle-spelling-eopguyo")?.checked) {
+                result = result.replace(/없구요/g, "없고요");
+            }
+            // 명시적으로 지정한 표현만 교정. HTML 태그 내부는 건드리지 않음.
+            if (document.getElementById("subtitle-spelling-spacing")?.checked) {
+                result = result.split(/(<[^>]*>)/g).map((part, index) => {
+                    if (index % 2) return part;
+                    return part
+                        .replace(/(할|갈|볼|알|먹을|올|될|그럴|있을|없을)수\s*(있|없)(?=[가-힣]*|$)/g, "$1 수 $2")
+                        .replace(/(할|갈|볼|알|먹을|올)줄\s*(알|몰)/g, "$1 줄 $2")
+                        .replace(/(할|갈|올|볼|먹을)때(?=$|[\s.,!?…]|는|가|에|도|마다|부터|까지)/g, "$1 때")
+                        .replace(/(할|갈|될|그럴|한|된|하는|뭐하는|어떻게된|그런)거(?=$|[\s.,!?…]|야|니|냐|지|다|라|고|면|예요|죠|든)/g, "$1 거")
+                        .replace(/뭐하는 거/g, "뭐 하는 거")
+                        .replace(/어떻게된 거/g, "어떻게 된 거");
+                }).join("");
             }
 
             // SMI 파일에만 BODY/SAMI 닫는 태그를 정리하고 추가
